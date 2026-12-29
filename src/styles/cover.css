@@ -1,0 +1,202 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("../assets/fonts/fraunces-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Caveat;
+  src: url("../assets/fonts/caveat-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #fff7e6;
+  color: #233e2e;
+}
+
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: min(3rem, 8svh) 0;
+  overflow: hidden;
+}
+
+.title {
+  position: relative;
+  text-align: center;
+  font-size: min(8vw, 14svh, 10rem);
+}
+
+.pot {
+  display: block;
+  width: 1.05em;
+  height: auto;
+  margin: 0 auto .22em;
+}
+
+h1 {
+  margin: 0;
+  font: 700 1em/1.05 Fraunces, Georgia, serif;
+  letter-spacing: -.032em;
+  word-spacing: .13em;
+}
+
+.authors {
+  margin: .15em 0 0;
+  color: #c33823;
+  font: 600 .68em/1.15 Caveat, cursive;
+  letter-spacing: -.035em;
+  transform: rotate(-3deg);
+}
+
+.teaser {
+  margin: min(5svh, 3.5vw) 0 0;
+  font: italic clamp(1.05rem, 1.8vw, 2rem)/1.35 Georgia, serif;
+}
+
+.invitation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  margin: 1em 0 0;
+  font: 600 clamp(.65rem, 1vw, 1.05rem)/1.5 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+
+.invitation::before, .invitation::after {
+  content: "";
+  width: min(3.5em, 6vw);
+  height: 1px;
+  background: currentColor;
+}
+
+/* Cztery ilustracje zajmują osobne ćwiartki jednego obrazu. */
+.illustrations {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.illustrations div {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url("../assets/kuchnia.jpg") 0 0 / 200% no-repeat;
+}
+
+.illustrations .tomatoes {
+  width: min(27vw, 46svh);
+  left: -4%;
+  top: -9%;
+  transform: rotate(-12deg);
+}
+
+.illustrations .spoon {
+  width: min(30vw, 50svh);
+  right: -6%;
+  top: -15%;
+  background-position: right top;
+}
+
+.illustrations .lemon {
+  width: min(29vw, 49svh);
+  left: -4%;
+  bottom: -10%;
+  background-position: left bottom;
+}
+
+.illustrations .pasta {
+  width: min(35vw, 60svh);
+  right: -8%;
+  bottom: -18%;
+  background-position: right bottom;
+}
+
+/* Luźne listki bazylii pochodzą z ilustracji pomidorów. */
+.illustrations .leaf {
+  width: min(6vw, 10svh);
+  background-size: 674%;
+  background-position: 39.3% 2.2%;
+  clip-path: polygon(0 60%, 6% 40%, 19% 23%, 33% 14%, 60% 6%, 98% 0,
+    93% 36%, 84% 61%, 72% 77%, 50% 91%, 15% 99%, 4% 91%);
+}
+
+.leaf-top {
+  top: 10%;
+  left: 30%;
+  transform: rotate(66deg);
+}
+
+.leaf-bottom {
+  bottom: 10%;
+  right: 33%;
+  transform: rotate(159deg) scale(.83);
+}
+
+.illustrations .pepper {
+  width: clamp(6px, .75vw, 14px);
+  border-radius: 48% 52% 56% 44%;
+  background: radial-gradient(circle at 35% 33%, #ad8056, #4a3326 40%, #20160c);
+  box-shadow: 1.5em -.7em 0 -1px #513829, 1em 1.5em 0 -1px #382819;
+  font-size: clamp(8px, 1vw, 18px);
+}
+
+.pepper-left {
+  top: 53%;
+  left: 9%;
+  transform: rotate(35deg);
+}
+
+.pepper-right {
+  top: 18%;
+  right: 35%;
+  transform: rotate(-25deg);
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .title { font-size: 9vw; }
+  .pot { width: 1.2em; }
+  .illustrations .tomatoes { width: 33vw; }
+  .illustrations .spoon { width: 36vw; top: -12%; }
+  .illustrations .lemon { width: 36vw; }
+  .illustrations .pasta { width: 42vw; }
+  .leaf-top { left: 34%; }
+  .pepper-left { top: 60%; }
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .title { font-size: min(17vw, 10svh); }
+  h1 { width: 5.1em; margin: auto; line-height: .96; }
+  .pot { width: 1.05em; }
+  .authors { font-size: .62em; margin-top: .35em; }
+  .teaser { margin-top: 4svh; font-size: clamp(1.05rem, 3vw, 1.6rem); }
+  .invitation { font-size: clamp(.65rem, 1.75vw, 1rem); }
+  .illustrations .tomatoes { width: min(42vw, 25svh); top: -5vw; left: -9vw; }
+  .illustrations .spoon { width: min(46vw, 29svh); top: -7vw; right: -9vw; }
+  .illustrations .lemon { width: min(45vw, 28svh); bottom: -7vw; left: -9vw; }
+  .illustrations .pasta { width: min(56vw, 33svh); bottom: -12vw; right: -15vw; }
+  .illustrations .leaf { width: 10vw; }
+  .leaf-top { top: 9%; left: 43%; }
+  .leaf-bottom { bottom: 7%; right: 49%; }
+  .pepper-left { top: 63%; left: 7%; }
+  .pepper-right { top: 29%; right: 18%; }
+}
+
+@media (max-width: 640px), (max-height: 480px) {
+  .invitation { font-size: .62rem; }
+  .leaf-bottom { bottom: 5%; }
+}
+
+@media (max-width: 640px) and (min-aspect-ratio: 3/4) {
+  .invitation::before, .invitation::after, .leaf-bottom, .pepper-left { display: none; }
+}
