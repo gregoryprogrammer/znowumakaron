@@ -42,7 +42,7 @@ Zrzuty pokazują pierwszą wersję okładki z commita `c542385`. [Komputer, 1080
 
 ### Język
 
-Piszemy po polsku, krótko i z domowym humorem. Zachowujemy pisownię **Znowu Makaron?!**. Zdanie „Woda już się gotuje…” dobrze oddaje ton strony. Przy gotowaniu i zakupach ważna jest jednoznaczność poleceń, np. „Dodaj do listy” i „Zapisz kolejność dla sklepu”.
+Piszemy po polsku, krótko i z domowym humorem. Zachowujemy pisownię **Znowu Makaron?!**. Zdanie „Woda już się gotuje…” dobrze oddaje ton strony. Przy gotowaniu i zakupach ważna jest jednoznaczność poleceń, np. „Dodaj do listy” i „Eksportuj JSON”.
 
 ## Autorstwo przepisu
 
@@ -91,9 +91,9 @@ Dania, czasy i porcje są przykładowe. Poniższe detale pokazują, jak zachowa�
 
 [Komputer](makiety/podglady/zakupy-komputer.png) · [Telefon](makiety/podglady/zakupy-telefon.png) · [Wybór sklepu i edycja](makiety/podglady/zakupy-trzy-widoki.png)
 
-- Pod tytułem i dopiskiem „Tylko po kilka rzeczy…” są wybór placówki i przycisk „Zmień kolejność”. Nad produktami pokazujemy licznik, pasek postępu oraz przełącznik „Ukryj kupione”.
+- Pod tytułem i dopiskiem „Tylko po kilka rzeczy…” są wybór placówki i przycisk „Edytuj trasę”. Nad produktami pokazujemy licznik, pasek postępu oraz przełącznik „Ukryj kupione”.
 - Produkty grupujemy pod nazwami działów. W wierszu jest pole wyboru, mały rysunek produktu, nazwa, ilość i uchwyt z sześciu kropek. Pojedyncze produkty zachowują naturalny kształt. Okrągła kompozycja obowiązuje przy gotowych daniach.
-- Kupioną pozycję oznaczamy haczykiem i przekreśleniem. W trybie edycji przy produktach i działach pojawiają się strzałki. Nazwa sklepu oraz przyciski „Anuluj” i „Zapisz” pozostają widoczne podczas przewijania listy.
+- Kupioną pozycję oznaczamy haczykiem i przekreśleniem. W trybie edycji przy produktach i działach pojawiają się strzałki. Nad listą są dwa przyciski obok siebie, „Dodaj dział” i „Dodaj produkt”. Czerwony ołówek przy nazwie działu otwiera okno edycji. Kliknięcie produktu z ikoną ołówka otwiera edycję jego nazwy i działu oraz opcję usunięcia z trasy. Nazwa sklepu oraz przyciski „Anuluj” i „Eksportuj JSON” pozostają widoczne podczas przewijania listy.
 - Na komputerze wybrane dania z podpisami i talerzami są w prawej kolumnie. Na telefonie trafiają pod produkty, żeby na początku ekranu było miejsce na zakupy.
 
 Przy ocenie zmian porównujemy widoki z okładką i makietami na obu szerokościach. Sprawdzamy długie polskie nazwy, czytelność ilości i dostęp do przycisków przy małej szerokości ekranu.

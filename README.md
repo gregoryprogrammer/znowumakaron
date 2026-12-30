@@ -7,9 +7,24 @@ Domowa książka kucharska Sandry i Grzegorza. Pierwsze dwa wspólne przepisy to
 - [Pankejki z serkiem wiejskim](http://localhost:4321/przepisy/pankejki-z-serkiem-wiejskim/)
 - [Pankejki na mleku](http://localhost:4321/przepisy/pankejki-na-mleku/)
 
-Linki działają po uruchomieniu lokalnego podglądu na domyślnym porcie. [Dane przepisów i produktów](src/data/recipes.ts) zasilają katalog oraz [szablon strony](src/pages/przepisy/[slug].astro). Przy 1× z każdej wersji wychodzi około siedmiu pankejków na śniadanie dla dwóch osób. Mnożnik zmienia ilości składników bez przeliczania liczby osób. Gramatury mleka i kefiru podajemy zgodnie z domową kartką.
+Linki działają po uruchomieniu lokalnego podglądu na domyślnym porcie. [Przepisy](src/data/recipes.ts) i [produkty](src/data/products.ts) zasilają katalog oraz [szablon strony](src/pages/przepisy/[slug].astro). Przy 1× z każdej wersji wychodzi około siedmiu pankejków na śniadanie dla dwóch osób. Mnożnik zmienia ilości składników bez przeliczania liczby osób. Gramatury mleka i kefiru podajemy zgodnie z domową kartką.
 
-Ulubione, mnożniki, odhaczenia i lista zakupów są wspólne dla stron na tym samym urządzeniu i adresie w jednej przeglądarce. Zapis korzysta z `localStorage`. Synchronizacja między urządzeniami oraz układy sklepów pozostają w planach.
+## Lista zakupów
+
+Plus przy daniu dodaje składniki, a haczyk otwiera [listę zakupów](http://localhost:4321/zakupy/). Produkty z obu przepisów sumują się automatycznie. Przycisk **Dodaj produkt** pozwala dopisać np. truskawki i syrop klonowy.
+
+Pierwszy sklep to **Lidl - Braniborska**. Na zakupach widać tylko potrzebne produkty. Przełącznik **Ukryj kupione** chowa odhaczone pozycje. Wybrany sklep, zakupy, ulubione, mnożniki i odhaczenia zostają w `localStorage` w danej przeglądarce. Synchronizacja zakupów między telefonami pozostaje w planach.
+
+### Aktualizacja trasy sklepu
+
+1. Na stronie zakupów wybierz sklep i kliknij **Edytuj trasę**. Edytor pokazuje całą trasę, również przy pustej liście zakupów.
+2. Użyj **Dodaj dział** lub ołówka obok nazwy, aby zmienić nazwę albo usunąć dział. Przy usuwaniu działu z produktami wskaż, dokąd je przenieść. Trafią na koniec wybranego działu w dotychczasowej kolejności.
+3. W edytorze użyj **Dodaj produkt**, wpisz nazwę lub wybierz podpowiedź i wskaż dział. **Dodaj do trasy** umieszcza produkt na końcu działu. Bieżące zakupy pozostają bez zmian. Kliknij nazwę produktu, aby zmienić jego nazwę w tym sklepie, przenieść go do innego działu lub wybrać **Usuń z trasy**. Po potwierdzeniu usunięcia produkt nadal może wystąpić w zakupach, np. jako składnik przepisu. Ponowne otwarcie edytora pokazuje wyłącznie pozycje trasy. Przesuwaj działy oraz produkty w każdym dziale strzałkami, przeciągając uchwyt lub dotykając go i wybierając pozycję.
+4. Kliknij **Eksportuj JSON**. Przeglądarka pobierze plik o nazwie wybranej placówki i pokaże nową kolejność do odświeżenia strony. **Anuluj** odrzuca bieżącą edycję.
+5. Przejrzyj plik i zastąp nim [src/data/stores/lidl-braniborska.json](src/data/stores/lidl-braniborska.json). Eksport obejmuje również identyfikatory dopisanych produktów. Identyfikatory z prefiksem `extra:` i nazwy produktów dla tego sklepu w polu `productNames` będą publiczne po wdrożeniu. Ilości, wybrane dania i odhaczenia pozostają w przeglądarce.
+6. Sprawdź zmianę, zrób commit i push na `master`. GitHub Pages opublikuje trasę dla wszystkich.
+
+Każdy sklep ma osobny plik w [src/data/stores](src/data/stores/). Nazwa pliku bez rozszerzenia jest stałym identyfikatorem. Astro automatycznie wczyta nowe pliki JSON podczas budowania. Pole `name` zawiera nazwę placówki. Tablica `departments` określa kolejność [działów](src/data/route.ts), a tablica `products` w każdym dziale określa kolejność [produktów](src/data/products.ts). Każdy dział ma własny identyfikator `id` i nazwę `name`. Zmiana nazwy zachowuje identyfikator. Przypisanie produktu do działu dotyczy tylko tej placówki. Produkty i działy spoza konfiguracji trafiają na koniec odpowiedniej listy.
 
 ## Projekt aplikacji
 
@@ -32,6 +47,7 @@ Otwórz [lokalny podgląd](http://localhost:4321/). Treść okładki znajduje si
 
 ## Weryfikacja
 
+- `node --test tests/route.test.mjs` sprawdza zapisywanie tras także przy częściowej liście zakupów.
 - `npm run check` sprawdza typy TypeScript i komponenty Astro.
 - `npm run build` generuje statyczną stronę w katalogu `dist/`.
 - `npm run preview` uruchamia lokalny podgląd wygenerowanej strony.

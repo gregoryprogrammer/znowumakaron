@@ -1,17 +1,8 @@
+import { products, type Product } from './products';
 import cottage from '../assets/pankejki-z-serkiem.webp';
 import milk from '../assets/pankejki-na-mleku.webp';
 
-export const products = {
-  eggs: { name: 'Jajka', unit: 'szt.' },
-  flour: { name: 'Mąka', unit: 'g' },
-  powder: { name: 'Proszek do pieczenia', unit: 'łyżeczki' },
-  cheese: { name: 'Serek wiejski', unit: 'g' },
-  kefir: { name: 'Kefir', unit: 'g' },
-  milk: { name: 'Mleko', unit: 'g' },
-  butter: { name: 'Masło', unit: 'odrobina' },
-};
-
-export type Product = keyof typeof products;
+export { products, type Product };
 export type Amounts = Partial<Record<Product, number | null>>;
 export type Step = { title: string; text: string };
 

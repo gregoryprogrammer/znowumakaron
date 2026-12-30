@@ -1,0 +1,70 @@
+{
+  "name": "Lidl - Braniborska",
+  "departments": [
+    {
+      "id": "bakery",
+      "name": "Pieczywo",
+      "products": [
+        "bread",
+        "croutons"
+      ]
+    },
+    {
+      "id": "fruit",
+      "name": "Owoce",
+      "products": [
+        "strawberries"
+      ]
+    },
+    {
+      "id": "vegetables",
+      "name": "Warzywa",
+      "products": [
+        "tomatoes",
+        "onion",
+        "garlic",
+        "mushrooms",
+        "basil",
+        "parsley"
+      ]
+    },
+    {
+      "id": "cheeses",
+      "name": "Sery",
+      "products": [
+        "cheese",
+        "parmesan"
+      ]
+    },
+    {
+      "id": "dairy",
+      "name": "Nabiał",
+      "products": [
+        "milk",
+        "kefir",
+        "cream",
+        "butter"
+      ]
+    },
+    {
+      "id": "frozen",
+      "name": "Mrożonki",
+      "products": []
+    },
+    {
+      "id": "pasta",
+      "name": "Makarony",
+      "products": [
+        "spaghetti",
+        "gnocchi"
+      ]
+    },
+    {
+      "id": "eggs",
+      "name": "Jajka",
+      "products": [
+        "eggs"
+      ]
+    }
+  ]
+}

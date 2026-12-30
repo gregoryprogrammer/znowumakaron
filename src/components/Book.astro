@@ -4,9 +4,10 @@ import '../styles/recipes.css';
 interface Props {
   title: string;
   description: string;
+  shopping?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, shopping = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pot = `${base}/garnek.svg`;
 ---
@@ -46,17 +47,18 @@ const pot = `${base}/garnek.svg`;
       <div class="wrap bar">
         <a class="brand" href={`${base}/`}><img width="54" height="42" alt="" src={pot} />Znowu Makaron?!</a>
         <nav aria-label="Książka kucharska">
-          <a class="active" aria-label="Przepisy" href={`${base}/przepisy/`}>
+          <a class:list={{active: !shopping}} aria-label="Przepisy" href={`${base}/przepisy/`}>
             <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
             <span>Przepisy</span>
-            <svg class="stroke" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 5Q42 -2 96 3Q104 5 93 5Q44 3 3 7Q0 7 2 5"/></svg>
+            {!shopping && <svg class="stroke" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 5Q42 -2 96 3Q104 5 93 5Q44 3 3 7Q0 7 2 5"/></svg>}
           </a>
           <button aria-label="Ulubione" data-open="favorites">
             <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Ulubione</span>
           </button>
-          <button aria-label="Lista zakupów" data-open="basket">
+          <a class:list={{active: shopping}} aria-current={shopping ? "page" : undefined} aria-label="Lista zakupów" href={`${base}/zakupy/`} data-open="basket">
             <svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg><span>Lista zakupów</span><b id="count" hidden></b>
-          </button>
+            {shopping && <svg class="stroke" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 5Q42 -2 96 3Q104 5 93 5Q44 3 3 7Q0 7 2 5"/></svg>}
+          </a>
         </nav>
       </div>
     </header>

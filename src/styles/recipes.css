@@ -133,6 +133,7 @@ nav .ico {
   position: absolute;
   top: -2px;
   left: -9px;
+  text-align: center;
   color: white;
   background: var(--red);
   border-radius: 1em;
@@ -584,9 +585,6 @@ dialog h3 {
 }
 dialog p {
   font-size: 18px;
-}
-dialog ul label {
-  min-height: 42px;
 }
 dialog button.solid {
   margin-top: 24px;
@@ -1140,20 +1138,6 @@ dialog .controls {
 }
 #modal-heading {
   margin-bottom: 20px;
-}
-.selected {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-  gap: 12px;
-  border-bottom: 1px solid var(--rule);
-  padding: 8px 0;
-}
-.selected button {
-  color: var(--red);
-  min-height: 36px;
-  font-size: 14px;
 }
 .alternative {
   display: flex;

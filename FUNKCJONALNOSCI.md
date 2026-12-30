@@ -2,13 +2,15 @@
 
 Domowa książka kucharska Sandry i Grzegorza ma pomóc odpowiedzieć na pytanie **„Co ugotujemy na obiad i co trzeba kupić?”** W sklepie lista powinna prowadzić nas przez alejki w takiej kolejności, w jakiej zwykle robimy zakupy.
 
-Na stronie działa [okładka z zapowiedzią](https://znowumakaron.pl/). [Trzy lokalne makiety](docs/makiety/README.md) pokazują uzgodniony kierunek projektu. Poniżej opisujemy docelowe zachowanie aplikacji, a osobno pomysły do sprawdzenia i otwarte decyzje. Makiety mają niezależne dane przykładowe i nie synchronizują urządzeń.
+Z [okładki](https://znowumakaron.pl/) przechodzimy do katalogu przepisów. [Trzy lokalne makiety](docs/makiety/README.md) pokazują uzgodniony kierunek projektu. Poniżej opisujemy docelowe zachowanie aplikacji, a osobno pomysły do sprawdzenia i otwarte decyzje. Makiety mają niezależne dane przykładowe i nie synchronizują urządzeń.
 
 ## Pierwsza wersja lokalna
 
 W [katalogu Astro](src/pages/przepisy/index.astro) są dwa wspólne przepisy na pankejki. Strony obsługują zmianę mnożnika, odhaczanie składników, tryb gotowania, drukowanie, ulubione i wspólną dla obu przepisów listę zakupów. Wspólne składniki sumujemy po identyfikatorze. Odhaczenie na liście znika, jeśli zmieniła się potrzebna ilość produktu.
 
-Stan zakupów pozostaje lokalny w przeglądarce. Rozbudowane filtry, edycja tras sklepów i synchronizacja należą do kolejnych etapów. W tej wersji przepisy i produkty opisujemy w [TypeScripcie](src/data/recipes.ts). Decyzja o docelowym formacie pozostaje otwarta.
+[Lista zakupów](src/pages/zakupy.astro) grupuje produkty według działów, pokazuje ilustracje, postęp i wybrane przepisy. Ręczne wpisy pozostają osobne, również gdy mają tę samą nazwę co składnik przepisu. Można je usunąć niezależnie od dań. Zmiana ilości składnika w przepisie nie wpływa na odhaczenie ręcznego wpisu.
+
+[Lidl - Braniborska](src/data/stores/lidl-braniborska.json) to pierwsza trasa w repozytorium. Działy w kolejności przejścia to pieczywo, owoce, warzywa, sery, nabiał, mrożonki, makarony i jajka. Kolejność produktów w każdym dziale określamy osobno. Spiżarnia i pozostałe działy spoza trasy pojawiają się w razie potrzeby na końcu. Rozbudowane filtry i synchronizacja należą do kolejnych etapów. W tej wersji przepisy i produkty opisujemy w [TypeScripcie](src/data/recipes.ts). Decyzja o docelowym formacie pozostaje otwarta.
 
 ## Ustalenia
 
@@ -24,7 +26,7 @@ Stan zakupów pozostaje lokalny w przeglądarce. Rozbudowane filtry, edycja tras
 
 - Szukamy po nazwie dania lub składnika, również bez polskich znaków. Możemy ograniczyć listę do przepisów Sandry, Grzegorza albo wspólnych.
 - Łączymy filtry rodzaju dania i czasu przygotowania. Sortujemy od najnowszych, alfabetycznie lub od najszybszych. Gdy nic nie pasuje, można wyczyścić filtry.
-- Otwieramy szczegóły dania lub korzystamy z akcji na karcie. Serce steruje ulubionymi, a plus dodaje składniki do zakupów. Ponowne użycie zaznaczonego przycisku usuwa wybór dania. Te dwie akcje są niezależne.
+- Otwieramy szczegóły dania lub korzystamy z akcji na karcie. Serce steruje ulubionymi, a plus dodaje składniki do zakupów. Ponowne użycie zaznaczonego przycisku otwiera listę, gdzie można usunąć danie. Te dwie akcje są niezależne.
 
 ### Gotowanie z przepisu
 
@@ -47,7 +49,10 @@ Sandra wybiera obiady na swoim telefonie. Grzegorz otwiera tę samą listę na s
 
 - Każdy sklep może mieć własny zapisany porządek produktów. Dwie placówki tej samej sieci mogą mieć różne układy alejek.
 - Sklep wybieramy bezpośrednio na liście. Po zmianie placówki stosujemy jej zapisany układ. Osobno ustalamy kolejność całych działów oraz produktów wewnątrz działu.
-- W trybie „Zmień kolejność” przeciągamy uchwyt, używamy strzałek lub wybieramy pozycję po dotknięciu uchwytu. „Zapisz” zapamiętuje układ tylko dla widocznej placówki. „Anuluj” odrzuca zmiany kolejności.
+- W trybie „Edytuj trasę” dodajemy działy i zmieniamy ich nazwy. Po usunięciu działu jego produkty trafiają na koniec wybranego działu w dotychczasowej kolejności. Sklep ma zawsze co najmniej jeden dział.
+- Kliknięcie produktu pozwala nadać mu nazwę używaną w danym sklepie, zmienić dział lub usunąć go z trasy po potwierdzeniu. Zmiana samej nazwy zachowuje miejsce na trasie i powiązanie ze składnikiem przepisu. Po przeniesieniu produkt trafia na koniec nowego działu.
+- Usunięcie produktu z trasy zachowuje go w zakupach, jeśli był na liście. Ilości i odhaczenia pozostają bez zmian. Edytor otwiera zapisaną trasę bez automatycznego dodawania produktów z bieżących zakupów.
+- Aby zmienić kolejność, przeciągamy uchwyt, używamy strzałek lub wybieramy pozycję po dotknięciu uchwytu. „Eksportuj JSON” pobiera konfigurację bieżącej placówki i włącza podgląd do odświeżenia strony. [Publikacja pliku z repozytorium](README.md#aktualizacja-trasy-sklepu) udostępnia nowy układ na obu telefonach. „Anuluj” odrzuca całą bieżącą edycję trasy.
 - Przy kolejnych zakupach można zastosować zapisany porządek do nowej listy. Zmiana sklepu pozwala ułożyć te same zakupy według innej trasy.
 
 Przykładowo te same cztery produkty mogą pojawić się w dwóch różnych kolejnościach.
@@ -61,7 +66,7 @@ Przykładowo te same cztery produkty mogą pojawić się w dwóch różnych kole
 
 **Jak zapisać kolejność, gdy kupujemy tylko część produktów?**
 
-W profilu sklepu zapamiętaliśmy kolejność „pomidory → ogórki → papryka → cebula → marchew”. Dzisiaj kupujemy tylko pomidory, paprykę i marchew. Po zmianie ich kolejności zapis powinien zachować wiedzę o ogórkach i cebuli. Gdy wrócą na listę, nie powinniśmy układać ich od początku. Makieta zamienia miejscami wyłącznie produkty z bieżącej listy w obrębie działu. Pozostałe zachowują swoje miejsca. Docelową regułę łączenia kolejności jeszcze wybierzemy.
+W profilu sklepu zapamiętaliśmy kolejność „pomidory → ogórki → papryka → cebula → marchew”. Dzisiaj kupujemy tylko pomidory, paprykę i marchew. Po zmianie ich kolejności zapis powinien zachować wiedzę o ogórkach i cebuli. Gdy wrócą na listę, nie powinniśmy układać ich od początku. [Edytor](src/scripts/shopping.ts) pokazuje pełną trasę, w tym ogórki i cebulę. Możemy od razu ustawić je w odpowiednim miejscu. Nowe pozycje domyślnie pojawiają się na końcu działu. Eksport uwzględnia też puste działy oraz produkty kupione i ukryte.
 
 ## Pomysły do rozważenia
 
@@ -87,10 +92,8 @@ Przykład dla trzech obiadów pokazuje różnicę między ilością potrzebną d
 
 ### Profile sklepów
 
-- Tworzenie, edycja i usuwanie profili. Kopiowanie trasy z podobnego sklepu, wybór sklepu domyślnego i przywracanie domyślnego porządku.
-- Automatyczne przypisywanie nowego produktu do działu przy pierwszych zakupach.
-- Przenoszenie produktu do innego działu tylko w danym sklepie, bez zmieniania jego kategorii w głównym katalogu.
-- Synchronizacja profili, żeby oboje mogli korzystać z raz ułożonej trasy i ją poprawiać.
+- Kopiowanie trasy z podobnego sklepu, wybór sklepu domyślnego i przywracanie domyślnego porządku.
+- Rozszerzenie podpowiedzi działu o zapamiętywanie własnych nazw produktów.
 
 ## Dane i architektura
 
@@ -115,18 +118,18 @@ Rozważaliśmy także pliki TypeScript i bazę **SQLite** odczytywaną podczas b
 
 ### Dane zmienne i prywatność
 
-Wybór dań, mnożniki, ręcznie dodane pozycje, odhaczenia i układ sklepu mogą zmieniać się podczas zakupów. Zmiany powinny być widoczne bez ponownego budowania strony.
+Wybór dań, mnożniki, ręcznie dodane pozycje, odhaczenia i wybór placówki mogą zmieniać się podczas zakupów. Zmiany powinny być widoczne bez ponownego budowania strony.
 
 - Do synchronizacji rozważaliśmy Supabase i Firebase. Chcemy oddzielić logikę listy od sposobu zapisu danych, żeby można było zmienić usługę bez przebudowy interfejsu. Wybór usługi pozostaje otwarty.
 - `localStorage` lub SQLite w przeglądarce przez WebAssembly i OPFS mogą przechować lokalną kopię. Sam taki zapis nie synchronizuje telefonów.
-- Okładka jest publiczna. `noindex` ogranicza indeksowanie, ale każdy odwiedzający może odczytać dane wysłane do przeglądarki. Dostęp do wspólnej listy i profili powinien być ograniczony do Sandry i Grzegorza.
+- Okładka jest publiczna. `noindex` ogranicza indeksowanie, ale każdy odwiedzający może odczytać dane wysłane do przeglądarki. Opublikowane konfiguracje sklepów są publiczne. Dostęp do przyszłej synchronizowanej listy zakupów powinien być ograniczony do Sandry i Grzegorza.
 
 ## Otwarte decyzje
 
 1. Czy opublikowane przepisy mogą być publiczne? Jak oboje uzyskamy dostęp do prywatnej listy?
 2. Czy wybieramy Astro Content Collections? Jak zapisujemy jednostki, przeliczniki i wielkości opakowań?
-3. Co dzieje się z ręcznie dodanymi produktami i odhaczeniami po zmianie mnożnika albo usunięciu dania?
-4. Jak łączyć częściową listę z pełną trasą? Czy wybór aktywnego sklepu jest wspólny, czy osobny na każdym telefonie?
+3. Czy ręczne wpisy łączyć ze składnikami z przepisów, gdy da się porównać jednostki?
+4. Czy po włączeniu synchronizacji wybór aktywnego sklepu będzie wspólny, czy osobny na każdym telefonie?
 5. Którą usługę wybrać? Jak pogodzić jednoczesne zmiany, zwłaszcza po pracy bez internetu?
 6. Czy szczegóły z katalogu otwieramy jako szybki podgląd, czy od razu jako pełną stronę przepisu? Jak połączyć oba widoki i zachować ustawione filtry przy powrocie?
 7. Czy interakcje obsłużymy w samym TypeScripcie, czy przy większej złożoności wykorzystamy też komponenty Vue w Astro?
