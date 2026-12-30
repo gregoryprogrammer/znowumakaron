@@ -1,0 +1,38 @@
+---
+import Book from '../../components/Book.astro';
+import Signature from '../../components/Signature.astro';
+import { recipes, recipeUrl } from '../../data/recipes';
+---
+
+<Book title="Nasze przepisy" description="Domowe przepisy Sandry i Grzegorza. Na początek pankejki z serkiem wiejskim albo na mleku.">
+  <main class="catalog">
+    <div class="masthead">
+      <div class="art" aria-hidden="true">
+        <div class="paint tomato"></div><div class="paint spoon"></div>
+        <div class="paint leaf l1"></div><i class="pepper p2"></i>
+      </div>
+      <h1>Nasze przepisy</h1>
+      <div class="subtitle">Dziś na śniadanie…</div>
+    </div>
+    <div class="wrap cards">
+      {recipes.map(recipe => (
+        <article data-recipe={recipe.slug}>
+          <a class="dish-link" href={recipeUrl(recipe.slug)}>
+            <img class="dish" width="270" height="270" src={recipe.image.src} alt={recipe.alt} />
+            <div>
+              <h2>{recipe.title}</h2>
+              <Signature author={recipe.author} />
+              <div class="base-yield"><strong>1×</strong><span>to {recipe.baseYield}</span></div>
+            </div>
+          </a>
+          <button class="like" data-favorite aria-label={`Dodaj do ulubionych – ${recipe.title}`} aria-pressed="false">
+            <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+          </button>
+          <button class="circle quick-add" data-add aria-label={`Dodaj do listy zakupów – ${recipe.title}`}>
+            <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+          </button>
+        </article>
+      ))}
+    </div>
+  </main>
+</Book>

@@ -1,16 +1,4 @@
-@font-face {
-  font-family: Fraunces;
-  src: url("../assets/fonts/fraunces-700.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Caveat;
-  src: url("../assets/fonts/caveat-600.ttf") format("truetype");
-  font-weight: 600;
-  font-display: swap;
-}
+@import './fonts.css';
 
 body {
   margin: 0;
@@ -25,7 +13,7 @@ body {
   box-sizing: border-box;
   min-height: 100vh;
   min-height: 100svh;
-  padding: min(3rem, 8svh) 0;
+  padding: min(3rem, 4svh) 0;
   overflow: hidden;
 }
 
@@ -39,27 +27,34 @@ body {
   display: block;
   width: 1.05em;
   height: auto;
-  margin: 0 auto .22em;
+  margin: 0 auto 0.22em;
 }
 
 h1 {
   margin: 0;
-  font: 700 1em/1.05 Fraunces, Georgia, serif;
-  letter-spacing: -.032em;
-  word-spacing: .13em;
+  font:
+    700 1em/1.05 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.032em;
+  word-spacing: 0.13em;
 }
 
 .authors {
-  margin: .15em 0 0;
+  margin: 0.15em 0 0;
   color: #c33823;
-  font: 600 .68em/1.15 Caveat, cursive;
-  letter-spacing: -.035em;
+  font:
+    600 0.68em/1.15 Caveat,
+    cursive;
+  letter-spacing: -0.035em;
   transform: rotate(-3deg);
 }
 
 .teaser {
   margin: min(5svh, 3.5vw) 0 0;
-  font: italic clamp(1.05rem, 1.8vw, 2rem)/1.35 Georgia, serif;
+  font:
+    italic clamp(1.05rem, 1.8vw, 2rem)/1.35 Georgia,
+    serif;
 }
 
 .invitation {
@@ -67,17 +62,44 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 1.2em;
-  margin: 1em 0 0;
-  font: 600 clamp(.65rem, 1vw, 1.05rem)/1.5 system-ui, sans-serif;
+  width: fit-content;
+  margin: 1em auto 0;
+  padding: 0.8em 1.4em;
+  background: #c33823;
+  color: #fff7e6;
+  text-decoration: none;
+  border-radius: 2em;
+  font:
+    600 clamp(0.65rem, 1vw, 1.05rem)/1.5 system-ui,
+    sans-serif;
   text-transform: uppercase;
-  letter-spacing: .2em;
+  letter-spacing: 0.2em;
 }
 
-.invitation::before, .invitation::after {
-  content: "";
-  width: min(3.5em, 6vw);
-  height: 1px;
-  background: currentColor;
+.invitation:hover,
+.invitation:focus-visible {
+  background: #233e2e;
+}
+
+.sheldon {
+  display: block;
+  width: min(12rem, 22svh, 38vw);
+  height: auto;
+  margin: min(2rem, 3svh) auto 0;
+}
+
+@media (max-height: 540px) {
+  .sheldon {
+    width: min(18svh, 36vw);
+    margin-top: 2svh;
+  }
+}
+
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 3/4) {
+  .leaf-top,
+  .leaf-bottom {
+    display: none;
+  }
 }
 
 /* Cztery ilustracje zajmują osobne ćwiartki jednego obrazu. */
@@ -91,20 +113,20 @@ h1 {
 .illustrations div {
   position: absolute;
   aspect-ratio: 1;
-  background: url("../assets/kuchnia.jpg") 0 0 / 200% no-repeat;
+  background: url('../assets/kuchnia.jpg') 0 0 / 200% no-repeat;
 }
 
 .illustrations .tomatoes {
   width: min(27vw, 46svh);
-  left: -4%;
+  left: -7%;
   top: -9%;
   transform: rotate(-12deg);
 }
 
 .illustrations .spoon {
   width: min(30vw, 50svh);
-  right: -6%;
-  top: -15%;
+  right: -11%;
+  top: -13%;
   background-position: right top;
 }
 
@@ -127,8 +149,20 @@ h1 {
   width: min(6vw, 10svh);
   background-size: 674%;
   background-position: 39.3% 2.2%;
-  clip-path: polygon(0 60%, 6% 40%, 19% 23%, 33% 14%, 60% 6%, 98% 0,
-    93% 36%, 84% 61%, 72% 77%, 50% 91%, 15% 99%, 4% 91%);
+  clip-path: polygon(
+    0 60%,
+    6% 40%,
+    19% 23%,
+    33% 14%,
+    60% 6%,
+    98% 0,
+    93% 36%,
+    84% 61%,
+    72% 77%,
+    50% 91%,
+    15% 99%,
+    4% 91%
+  );
 }
 
 .leaf-top {
@@ -140,14 +174,16 @@ h1 {
 .leaf-bottom {
   bottom: 10%;
   right: 33%;
-  transform: rotate(159deg) scale(.83);
+  transform: rotate(159deg) scale(0.83);
 }
 
 .illustrations .pepper {
-  width: clamp(6px, .75vw, 14px);
+  width: clamp(6px, 0.75vw, 14px);
   border-radius: 48% 52% 56% 44%;
   background: radial-gradient(circle at 35% 33%, #ad8056, #4a3326 40%, #20160c);
-  box-shadow: 1.5em -.7em 0 -1px #513829, 1em 1.5em 0 -1px #382819;
+  box-shadow:
+    1.5em -0.7em 0 -1px #513829,
+    1em 1.5em 0 -1px #382819;
   font-size: clamp(8px, 1vw, 18px);
 }
 
@@ -164,39 +200,109 @@ h1 {
 }
 
 @media (max-aspect-ratio: 6/5) {
-  .title { font-size: 9vw; }
-  .pot { width: 1.2em; }
-  .illustrations .tomatoes { width: 33vw; }
-  .illustrations .spoon { width: 36vw; top: -12%; }
-  .illustrations .lemon { width: 36vw; }
-  .illustrations .pasta { width: 42vw; }
-  .leaf-top { left: 34%; }
-  .pepper-left { top: 60%; }
+  .title {
+    font-size: 9vw;
+  }
+  .pot {
+    width: 1.2em;
+  }
+  .illustrations .tomatoes {
+    width: 30vw;
+  }
+  .illustrations .spoon {
+    width: 32vw;
+    top: -14%;
+  }
+  .illustrations .lemon {
+    width: 36vw;
+  }
+  .illustrations .pasta {
+    width: 42vw;
+  }
+  .leaf-top {
+    left: 34%;
+  }
+  .pepper-left {
+    top: 60%;
+  }
 }
 
 @media (max-aspect-ratio: 3/4) {
-  .title { font-size: min(17vw, 10svh); }
-  h1 { width: 5.1em; margin: auto; line-height: .96; }
-  .pot { width: 1.05em; }
-  .authors { font-size: .62em; margin-top: .35em; }
-  .teaser { margin-top: 4svh; font-size: clamp(1.05rem, 3vw, 1.6rem); }
-  .invitation { font-size: clamp(.65rem, 1.75vw, 1rem); }
-  .illustrations .tomatoes { width: min(42vw, 25svh); top: -5vw; left: -9vw; }
-  .illustrations .spoon { width: min(46vw, 29svh); top: -7vw; right: -9vw; }
-  .illustrations .lemon { width: min(45vw, 28svh); bottom: -7vw; left: -9vw; }
-  .illustrations .pasta { width: min(56vw, 33svh); bottom: -12vw; right: -15vw; }
-  .illustrations .leaf { width: 10vw; }
-  .leaf-top { top: 9%; left: 43%; }
-  .leaf-bottom { bottom: 7%; right: 49%; }
-  .pepper-left { top: 63%; left: 7%; }
-  .pepper-right { top: 29%; right: 18%; }
+  .title {
+    font-size: min(17vw, 10svh);
+  }
+  h1 {
+    width: 5.1em;
+    margin: auto;
+    line-height: 0.96;
+  }
+  .pot {
+    width: 1.05em;
+  }
+  .authors {
+    font-size: 0.62em;
+    margin-top: 0.35em;
+  }
+  .teaser {
+    margin-top: 4svh;
+    font-size: clamp(1.05rem, 3vw, 1.6rem);
+  }
+  .invitation {
+    font-size: clamp(0.65rem, 1.75vw, 1rem);
+  }
+  .illustrations .tomatoes {
+    width: min(42vw, 25svh);
+    top: -5vw;
+    left: -9vw;
+  }
+  .illustrations .spoon {
+    width: min(46vw, 29svh);
+    top: -7vw;
+    right: -9vw;
+  }
+  .illustrations .lemon {
+    width: min(40vw, 25svh);
+    bottom: -7vw;
+    left: -9vw;
+  }
+  .illustrations .pasta {
+    width: min(46vw, 28svh);
+    bottom: -12vw;
+    right: -17vw;
+  }
+  .illustrations .leaf {
+    width: 10vw;
+  }
+  .leaf-top {
+    top: 4%;
+    left: 43%;
+  }
+  .leaf-bottom {
+    bottom: 4%;
+    right: 49%;
+  }
+  .pepper-left {
+    top: 63%;
+    left: 7%;
+  }
+  .pepper-right {
+    top: 29%;
+    right: 18%;
+  }
 }
 
 @media (max-width: 640px), (max-height: 480px) {
-  .invitation { font-size: .62rem; }
-  .leaf-bottom { bottom: 5%; }
+  .invitation {
+    font-size: 0.62rem;
+  }
+  .leaf-bottom {
+    bottom: 5%;
+  }
 }
 
 @media (max-width: 640px) and (min-aspect-ratio: 3/4) {
-  .invitation::before, .invitation::after, .leaf-bottom, .pepper-left { display: none; }
+  .leaf-bottom,
+  .pepper-left {
+    display: none;
+  }
 }

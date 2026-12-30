@@ -1,8 +1,10 @@
 ---
+import sheldon from '../assets/sheldon.webp';
 import '../styles/cover.css';
 
 const title = 'Znowu Makaron?!';
 const authors = 'Sandra i Grzegorz';
+const recipes = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/przepisy/`;
 const pot = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/garnek.svg`;
 ---
 
@@ -13,7 +15,7 @@ const pot = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/garnek.svg`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff7e6" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content="Domowa książka kucharska Sandry i Grzegorza. Woda już się gotuje… Zapraszamy niebawem!" />
+    <meta name="description" content="Domowa książka kucharska Sandry i Grzegorza. Nasze pierwsze przepisy na pankejki." />
     <title>{title} — {authors}</title>
     <link rel="icon" type="image/svg+xml" href={pot} />
   </head>
@@ -34,8 +36,15 @@ const pot = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/garnek.svg`;
         <img class="pot" src={pot} width="144" height="112" alt="" />
         <h1>{title}</h1>
         <p class="authors">{authors}</p>
-        <p class="teaser">Woda już się gotuje…</p>
-        <p class="invitation">Zapraszamy niebawem!</p>
+        <p class="teaser">Patelnia już się grzeje…</p>
+        <a class="invitation" href={recipes}>Zobacz przepisy</a>
+        <img
+          class="sheldon"
+          src={sheldon.src}
+          width={sheldon.width}
+          height={sheldon.height}
+          alt="Sheldon siedzi na krzesełku, a łapki zwisają mu pod stolikiem. Z widelcem i nożem czeka na kaczkę z owocami."
+        />
       </div>
     </main>
     <script src="../scripts/paper.ts"></script>

@@ -1,0 +1,96 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Book from '../../components/Book.astro';
+import Signature from '../../components/Signature.astro';
+import { recipes, ingredientName, quantity, recipeUrl, type Product } from '../../data/recipes';
+
+export function getStaticPaths() {
+  return recipes.map(recipe => ({
+    params: { slug: recipe.slug },
+    props: { recipe },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { recipe } = Astro.props;
+const ingredients = Object.keys(recipe.ingredients) as Product[];
+const other = recipes.find(entry => entry.slug !== recipe.slug);
+---
+
+<Book title={recipe.title} description={`${recipe.title}. Nasz wspólny przepis z próbą łyżki i sposobem na cztery plamki.`}>
+  <main class="wrap" data-recipe={recipe.slug}>
+    <section class="hero">
+      <div class="art" aria-hidden="true">
+        <div class="paint leaf l1"></div><div class="paint leaf l2"></div>
+        <i class="pepper p1"></i><i class="pepper p2"></i>
+      </div>
+      <img class="plate" width="410" height="410" src={recipe.image.src} alt={recipe.alt} />
+      <div class="intro">
+        <h1>{recipe.title}</h1>
+        <Signature author={recipe.author} />
+        <div class="meta">
+          <span><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg>Śniadanie</span>
+
+          <span><svg class="ico" aria-hidden="true"><use href="#i-level"/></svg>Łatwy</span>
+        </div>
+        <div class="actions">
+          <button class="solid" data-add>
+            <svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>
+            <span>Dodaj do listy zakupów</span>
+          </button>
+          <button class="circle" data-favorite aria-label="Dodaj do ulubionych" aria-pressed="false">
+            <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+          </button>
+          <button class="circle" id="print" aria-label="Drukuj przepis" title="Drukuj przepis">
+            <svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div class="sep" aria-hidden="true"><span></span><svg width="48" height="24" viewBox="0 0 48 24" fill="currentColor"><path d="M24 21C10 13 16 3 23 10 29-1 40 6 24 21ZM9 13Q1 13 1 7Q8 7 9 13ZM9 18Q3 16 1 21Q8 22 9 18ZM39 13Q47 13 47 7Q40 7 39 13ZM39 18Q45 16 47 21Q40 22 39 18Z"/></svg><span></span></div>
+    <a class="jump" href="#przygotowanie">Przejdź do przygotowania <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <div class="content">
+      <section class="ingredients">
+        <div class="heading">
+          <h2>Składniki</h2>
+          <div class="stepper" role="group" aria-label="Mnożnik przepisu">
+            <button aria-label="Zmniejsz mnożnik" id="less" disabled><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output id="multiplier" aria-label="Mnożnik">1×</output>
+            <button aria-label="Zwiększ mnożnik" id="more"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <p class="base-yield"><strong>1×</strong><span>to {recipe.baseYield}</span></p>
+        <ul id="food">
+          {ingredients.map(id => (
+            <li>
+              <label>
+                <input type="checkbox" data-product={id} />
+                <span class="item"><span>{ingredientName(id, [recipe])}</span><i></i><b>{quantity(id, recipe.ingredients[id] ?? null)}</b></span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <aside class="note">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1" aria-hidden="true"><path d="M40 52Q1 43 13 7M3 17 14 4l5 15"/></svg>
+          <span>Patelnię tylko muśnij masłem!</span>
+        </aside>
+        {other && (
+          <a class="alternative" href={recipeUrl(other.slug)}>
+            <img width="74" height="74" src={other.image.src} alt="" />
+            <span>Spróbuj też <strong>{other.title}</strong></span>
+            <svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>
+          </a>
+        )}
+      </section>
+      <section class="method" id="przygotowanie">
+        <div class="heading">
+          <h2>Przygotowanie</h2>
+          <button class="cook" data-open="cooking"><svg class="ico" aria-hidden="true"><use href="#i-chef"/></svg> Tryb gotowania</button>
+        </div>
+        <ol>
+          {recipe.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+      </section>
+    </div>
+  </main>
+</Book>
