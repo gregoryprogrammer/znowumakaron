@@ -1,0 +1,57 @@
+{
+  "order": 2,
+  "title": "Pankejki na mleku",
+  "author": "wspólny",
+  "meal": "Śniadanie",
+  "difficulty": "Łatwy",
+  "description": "Nasz wspólny przepis z próbą łyżki i sposobem na cztery plamki.",
+  "baseYield": "około 7 pankejków na śniadanie dla dwóch osób.",
+  "image": "../../assets/pankejki-na-mleku.webp",
+  "alt": "Siedem pankejków na mleku polanych syropem klonowym na talerzu z zieloną obwódką.",
+  "ingredients": [
+    {
+      "product": "eggs",
+      "amount": 2
+    },
+    {
+      "product": "flour",
+      "amount": 50
+    },
+    {
+      "product": "powder",
+      "amount": 0.5
+    },
+    {
+      "product": "milk",
+      "amount": 100
+    },
+    {
+      "product": "butter",
+      "amount": null
+    }
+  ],
+  "note": "Patelnię tylko muśnij masłem!",
+  "related": "pankejki-z-serkiem-wiejskim",
+  "steps": [
+    {
+      "title": "Wymieszaj składniki",
+      "text": "Najłatwiej zacząć od jajek. Wbij je do miski, wsyp mąkę i proszek do pieczenia. Wymieszaj, a potem wlej mleko i jeszcze raz dokładnie wymieszaj."
+    },
+    {
+      "title": "Zrób próbę łyżki",
+      "text": "Nabierz trochę ciasta i przechyl łyżkę. Ciasto powinno spływać z łyżki. Na łyżce ma zostać tyle ciasta, żeby całkowicie zakrywało jej powierzchnię. Jeśli masa jest za rzadka, dosyp trochę mąki. Jeśli za gęsta, dolej odrobinę mleka."
+    },
+    {
+      "title": "Nałóż cztery „plamki”",
+      "text": "Rozgrzej patelnię i tylko lekko muśnij ją masłem. Nałóż cztery „plamki” ciasta, zostawiając między nimi trochę miejsca. Jedna łyżka masy to jeden pankejk."
+    },
+    {
+      "title": "Poczekaj, aż zmatowieją",
+      "text": "Kiedy powierzchnia pankejków zmatowieje, obróć je na drugą stronę. Smaż jeszcze tyle samo czasu i zsuń na talerz. Tak samo usmaż resztę ciasta."
+    },
+    {
+      "title": "Podaj po swojemu",
+      "text": "Grzegorz najbardziej lubi pankejki z syropem klonowym, a Sandra ze smażonymi owocami."
+    }
+  ]
+}

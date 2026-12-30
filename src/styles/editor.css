@@ -1,0 +1,346 @@
+.editor .masthead {
+  text-align: center;
+  padding: 48px 0 42px;
+}
+@media (min-width: 761px) {
+  .editor .masthead .spoon {
+    width: min(24vw, 270px);
+    top: -85px;
+  }
+  .editor .masthead .tomato {
+    width: min(20vw, 232px);
+    top: -56px;
+  }
+}
+.editor .masthead h1 {
+  font-size: clamp(34px, 4.6vw, 65px);
+}
+.editor .subtitle {
+  max-width: 55%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 4px auto;
+  font-size: clamp(25px, 2.7vw, 38px);
+  padding-bottom: 4px;
+}
+.editor form {
+  max-width: 1090px;
+}
+.edit-bar,
+.part,
+.paired,
+.measure,
+.filename,
+.move-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.edit-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+.edit-bar .cook {
+  min-height: 44px;
+}
+.edit-bar a {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 42px;
+}
+.editor-hint,
+.editor section p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.editor-hint {
+  margin: 16px 0 28px;
+}
+.edit-columns {
+  display: grid;
+  grid-template-columns: 41% 59%;
+}
+.details {
+  border-right: 1px solid var(--rule);
+  padding-right: clamp(20px, 3vw, 48px);
+}
+.instructions {
+  padding-left: clamp(20px, 3vw, 48px);
+}
+.editor section + section {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
+}
+.editor h2 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  margin-bottom: 22px;
+}
+.editor label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.editor small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.editor :is(label, select, input, textarea, .details, .instructions) {
+  min-width: 0;
+}
+.editor section > :is(label, .paired) {
+  margin-top: 16px;
+}
+.paired label {
+  flex: 1;
+}
+.editor :is(select, input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 5px 0 0;
+  border: 1px solid #233e2e60;
+  border-radius: 9px;
+  font:
+    400 16px/1.45 system-ui,
+    sans-serif;
+  background: #fffdf587;
+  color: var(--ink);
+  padding: 10px 12px;
+  scroll-margin-top: 85px;
+}
+.editor :is(input, textarea)::placeholder {
+  color: #687164;
+}
+.editor textarea {
+  resize: vertical;
+}
+.editor [readonly] {
+  background: transparent;
+}
+.editor [readonly]::placeholder {
+  color: var(--ink);
+}
+.filename,
+.measure {
+  gap: 0;
+  position: relative;
+}
+.filename span,
+.measure span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-42%);
+  font-weight: 500;
+  pointer-events: none;
+}
+.filename input {
+  padding-right: 60px;
+}
+.measure input:not([readonly]) {
+  padding-right: var(--unit-space, 40px);
+}
+.edit-row {
+  position: relative;
+  padding-right: 125px;
+}
+.edit-row + .edit-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule);
+}
+.move-row {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  gap: 0;
+}
+.move-row button {
+  width: 39px;
+  height: 44px;
+}
+.move-row button:last-child {
+  color: var(--red);
+}
+.move-row button:disabled {
+  opacity: 0.25;
+}
+.move-row .ico {
+  width: 19px;
+  height: 19px;
+}
+.part {
+  align-items: end;
+  gap: 10px;
+}
+.part label:first-child {
+  flex: 1;
+}
+.part label:last-child {
+  width: 38%;
+  min-width: 134px;
+}
+#ingredients .move-row {
+  top: 26px;
+  bottom: auto;
+}
+#ingredients .edit-row + .edit-row .move-row {
+  top: 42px;
+}
+.editor summary {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 7px 0 3px;
+  width: fit-content;
+}
+.editor details[open] {
+  margin-right: -125px;
+}
+.editor .add-row {
+  margin-top: 20px;
+  min-height: 44px;
+}
+#steps .edit-row {
+  padding: 0;
+}
+#steps .edit-row + .edit-row {
+  padding-top: 18px;
+  margin-top: 22px;
+}
+#steps .step-number {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  font: 600 27px/1 var(--hand);
+  color: var(--red);
+}
+#steps .move-row {
+  top: 0;
+  bottom: auto;
+}
+#steps .edit-row + .edit-row .move-row {
+  top: 18px;
+}
+#steps textarea {
+  margin-top: 10px;
+  field-sizing: content;
+  min-height: 95px;
+}
+.editor + footer {
+  margin-top: 30px;
+}
+body:has(.editor) #view {
+  overflow-wrap: anywhere;
+}
+body:has(.editor) #view code {
+  display: block;
+  margin-top: 8px;
+}
+body:has(.editor) #view img:not(.entry img) {
+  display: block;
+  margin: 16px auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 1120px) {
+  .edit-row {
+    padding-right: 0;
+  }
+  #ingredients .move-row,
+  #ingredients .edit-row + .edit-row .move-row {
+    top: auto;
+    bottom: -6px;
+  }
+  #ingredients details[open] {
+    margin-right: 0;
+    padding-bottom: 38px;
+  }
+  .paired {
+    flex-wrap: wrap;
+  }
+  .paired label {
+    min-width: 120px;
+  }
+}
+@media (max-width: 850px) {
+  .edit-columns {
+    display: block;
+  }
+  .details {
+    border: 0;
+    padding: 0;
+  }
+  .instructions {
+    padding: 26px 0 0;
+    margin-top: 30px;
+    border-top: 1px solid var(--rule);
+  }
+  .editor form {
+    width: min(90%, 620px);
+  }
+  .editor .masthead {
+    padding: 36px 0 26px;
+  }
+  .editor .masthead h1 {
+    font-size: clamp(28px, 7vw, 48px);
+  }
+  .editor .subtitle {
+    font-size: clamp(21px, 5.3vw, 29px);
+  }
+}
+@media (max-width: 540px) {
+  .edit-bar {
+    gap: 6px;
+    justify-content: space-between;
+    padding: 8px 0;
+  }
+  .edit-bar :is(button, a) {
+    font-size: 13px;
+    min-height: 42px;
+  }
+  .edit-bar button {
+    padding: 0 12px;
+  }
+  .edit-bar a {
+    margin: 0;
+  }
+  .edit-bar .ico {
+    display: none;
+  }
+  .editor-hint {
+    font-size: 13px;
+    margin: 14px 0 20px;
+  }
+  .editor :is(select, input) {
+    padding-inline: 8px;
+  }
+  .editor .filename input {
+    padding-right: 55px;
+  }
+  .part label:last-child {
+    min-width: 120px;
+  }
+  .editor form {
+    width: 91%;
+  }
+  .editor label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .edit-bar button {
+    padding: 0 8px;
+  }
+  .part label:last-child {
+    min-width: 110px;
+  }
+}

@@ -1,0 +1,159 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Book from '../../components/Book.astro';
+import { getCatalog } from '../../data/catalog';
+import { mealTypes, recipeUrl } from '../../data/recipes';
+import '../../styles/editor.css';
+
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  // Astro zamienia image na metadane. Do eksportu potrzebna jest ścieżka z pliku źródłowego.
+  const sources = import.meta.glob<{ image?: string; alt?: string }>('../../content/recipes/*.json', {
+    eager: true, import: 'default',
+  });
+  return [undefined, ...catalog.recipes].map(recipe => ({
+    params: { slug: recipe?.slug },
+    props: { catalog, recipe, source: recipe && sources['../../content/recipes/' + recipe.slug + '.json'] },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { catalog, recipe, source } = Astro.props;
+const title = recipe ? 'Edytuj przepis' : 'Nowy przepis';
+const products = Object.entries(catalog.groceries).filter(([, p]) => p.unit)
+  .sort(([, a], [, b]) => a.name.localeCompare(b.name, 'pl'));
+const nextOrder = Math.max(0, ...catalog.recipes.map(r => r.order)) + 1;
+const back = recipe ? recipeUrl(recipe.slug) : import.meta.env.BASE_URL.replace(/\/$/, '') + '/przepisy/';
+---
+
+<Book catalog={catalog} title={title} description="Edytor domowych przepisów Sandry i Grzegorza.">
+  <main class="editor">
+    <div class="masthead">
+      <div class="art" aria-hidden="true">
+        <div class="paint tomato"></div><div class="paint spoon"></div>
+        <div class="paint leaf l1"></div><i class="pepper p2"></i>
+      </div>
+      <h1>{title}</h1>
+      <div class="subtitle">{recipe?.title ?? 'Co dziś gotujemy?'}</div>
+    </div>
+
+    <form class="wrap" id="recipe-form" data-original={recipe?.slug} data-image={source?.image} data-alt={source?.alt} autocomplete="off">
+      <div class="edit-bar">
+        <a href={back} id="cancel-edit">Anuluj</a>
+        <button type="submit" class="cook" value="preview">Podgląd</button>
+        <button type="submit" class="solid" value="export">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Eksportuj JSON
+        </button>
+      </div>
+      <p class="editor-hint">Przed wyjściem pobierz JSON. Aby opublikować przepis, zapisz plik w repozytorium w folderze <code>src/content/recipes/</code>.</p>
+      <noscript>Włącz JavaScript, aby korzystać z edytora.</noscript>
+
+      <div class="edit-columns">
+        <div class="details">
+          <section>
+            <h2>O daniu</h2>
+            <label>Nazwa przepisu
+              <input name="title" value={recipe?.title} placeholder="np. Makaron z pomidorami" required />
+            </label>
+            <div class="paired">
+              <label>Autor
+                <select name="author">
+                  {['wspólny', 'Sandra', 'Grzegorz'].map(value => (
+                    <option value={value} selected={value === recipe?.author}>{value === 'wspólny' ? 'Wspólny' : value}</option>
+                  ))}
+                </select>
+              </label>
+              <label>Rodzaj posiłku
+                <select name="meal" required>
+                  {mealTypes.map(meal => <option value={meal} selected={meal === (recipe?.meal ?? 'Obiad')}>{meal}</option>)}
+                </select>
+              </label>
+            </div>
+            <div class="paired">
+              <label>Trudność
+                <input name="difficulty" list="levels" value={recipe?.difficulty ?? 'Łatwy'} required />
+              </label>
+              <label>Pozycja w katalogu
+                <input name="order" type="number" min="1" max={Number.MAX_SAFE_INTEGER} step="1" value={recipe?.order ?? nextOrder} required />
+              </label>
+            </div>
+            <datalist id="levels">{['Łatwy', 'Średni', 'Trudny'].map(level => <option value={level}/>)}</datalist>
+            <label>Porcja przy 1×
+              <input name="baseYield" value={recipe?.baseYield} placeholder="np. obiad dla dwóch osób" required />
+            </label>
+            <label>Krótki opis
+              <textarea name="description" rows="3" required placeholder="Kilka słów o daniu…">{recipe?.description}</textarea>
+            </label>
+          </section>
+
+          <section>
+            <h2>Na marginesie</h2>
+            <label>Wskazówka <small>(opcjonalnie)</small>
+              <textarea name="note" rows="2" placeholder="O czym warto pamiętać?">{recipe?.note}</textarea>
+            </label>
+            <label>Spróbuj też <small>(opcjonalnie)</small>
+              <select name="related">
+                <option value="">Bez polecenia</option>
+                {catalog.recipes.filter(r => r.slug !== recipe?.slug).map(r =>
+                  <option value={r.slug} selected={recipe?.related === r.slug}>{r.title}</option>)}
+              </select>
+            </label>
+            <label>Nazwa pliku
+              <span class="filename"><input name="slug" required readonly={!!recipe} value={recipe?.slug} placeholder="nazwa-przepisu" spellcheck="false" /><span>.json</span></span>
+            </label>
+            <p>{recipe ? 'Stała nazwa pliku pozwala zachować adres i ulubione.' : 'Tworzymy ją z tytułu. Możesz użyć małych liter bez polskich znaków, cyfr i łączników.'}</p>
+          </section>
+        </div>
+
+        <div class="instructions">
+          <section>
+            <h2>Składniki</h2>
+            <div id="ingredients" data-rows={JSON.stringify(recipe?.ingredients ?? [{}])}></div>
+            <button type="button" class="cook add-row" data-add-row="ingredients"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Dodaj składnik</button>
+          </section>
+          <section>
+            <h2>Przygotowanie</h2>
+            <div id="steps" data-rows={JSON.stringify(recipe?.steps ?? [{}])}></div>
+            <button type="button" class="cook add-row" data-add-row="steps"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Dodaj krok</button>
+          </section>
+        </div>
+      </div>
+
+      <template id="ingredients-row">
+        <div class="edit-row" role="group">
+          <div class="part">
+            <label>Produkt
+              <select name="product" required>
+                <option value="">Wybierz produkt</option>
+                {products.map(([id, product]) => <option value={id}>{product.name}</option>)}
+              </select>
+            </label>
+            <label>Ilość
+              <span class="measure"><input name="amount" inputmode="decimal" placeholder="0" required /><span></span></span>
+            </label>
+          </div>
+          <details>
+            <summary>Zamiennik</summary>
+            <input name="alternative" aria-label="Zamiennik" placeholder="np. woda gazowana" />
+          </details>
+        </div>
+      </template>
+      <template id="steps-row">
+        <div class="edit-row" role="group">
+          <label><span class="step-number"></span>
+            <input name="stepTitle" aria-label="Tytuł kroku" required placeholder="Tytuł kroku" />
+          </label>
+          <textarea name="stepText" aria-label="Opis kroku" required rows="3" placeholder="Co robimy w tym kroku?"></textarea>
+        </div>
+      </template>
+      <template id="row-tools">
+        <div class="move-row">
+          <button type="button" data-action="up" title="Przenieś wyżej"><svg class="ico" aria-hidden="true"><use href="#i-top"/></svg></button>
+          <button type="button" data-action="down" title="Przenieś niżej"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <button type="button" data-action="remove" title="Usuń"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </template>
+    </form>
+  </main>
+  <script src="../../scripts/recipe-editor.ts"></script>
+</Book>

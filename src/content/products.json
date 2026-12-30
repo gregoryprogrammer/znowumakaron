@@ -1,0 +1,146 @@
+{
+  "eggs": {
+    "name": "Jajka",
+    "unit": "szt.",
+    "department": "eggs",
+    "tile": 0
+  },
+  "flour": {
+    "name": "Mąka",
+    "unit": "g",
+    "department": "pantry",
+    "tile": 1
+  },
+  "powder": {
+    "name": "Proszek do pieczenia",
+    "unit": "łyżeczki",
+    "department": "pantry",
+    "tile": 2
+  },
+  "cheese": {
+    "name": "Serek wiejski",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": 3
+  },
+  "kefir": {
+    "name": "Kefir",
+    "unit": "g",
+    "department": "dairy",
+    "tile": 4
+  },
+  "milk": {
+    "name": "Mleko",
+    "unit": "g",
+    "department": "dairy",
+    "tile": 5
+  },
+  "butter": {
+    "name": "Masło",
+    "unit": "odrobina",
+    "department": "dairy",
+    "tile": 6
+  },
+  "syrup": {
+    "name": "Syrop klonowy",
+    "department": "pantry",
+    "tile": 7,
+    "unit": "ml"
+  },
+  "strawberries": {
+    "name": "Truskawki",
+    "department": "fruit",
+    "tile": 8,
+    "unit": "g"
+  },
+  "tomatoes": {
+    "name": "Pomidory",
+    "department": "vegetables",
+    "tile": 9,
+    "unit": "szt."
+  },
+  "onion": {
+    "name": "Cebula",
+    "department": "vegetables",
+    "tile": 10,
+    "unit": "szt."
+  },
+  "garlic": {
+    "name": "Czosnek",
+    "department": "vegetables",
+    "tile": 11,
+    "unit": "ząbki"
+  },
+  "basil": {
+    "name": "Bazylia",
+    "department": "vegetables",
+    "tile": 12,
+    "unit": "g"
+  },
+  "mushrooms": {
+    "name": "Pieczarki",
+    "department": "vegetables",
+    "tile": 13,
+    "unit": "g"
+  },
+  "parsley": {
+    "name": "Natka pietruszki",
+    "department": "vegetables",
+    "tile": 14,
+    "unit": "g"
+  },
+  "parmesan": {
+    "name": "Parmezan",
+    "department": "cheeses",
+    "tile": 15,
+    "unit": "g"
+  },
+  "cream": {
+    "name": "Śmietanka",
+    "department": "dairy",
+    "tile": 17,
+    "unit": "ml"
+  },
+  "spaghetti": {
+    "name": "Spaghetti",
+    "department": "pasta",
+    "tile": 18,
+    "unit": "g"
+  },
+  "gnocchi": {
+    "name": "Gnocchi",
+    "department": "pasta",
+    "tile": 19,
+    "unit": "g"
+  },
+  "croutons": {
+    "name": "Grzanki",
+    "department": "bakery",
+    "tile": 20,
+    "unit": "g"
+  },
+  "oliveOil": {
+    "name": "Oliwa",
+    "department": "pantry",
+    "tile": 21,
+    "unit": "ml"
+  },
+  "broth": {
+    "name": "Bulion warzywny",
+    "department": "pantry",
+    "tile": 22,
+    "unit": "ml"
+  },
+  "seasoning": {
+    "name": "Sól i pieprz",
+    "department": "pantry",
+    "tile": 23,
+    "unit": "do smaku"
+  },
+  "bread": {
+    "name": "Chleb",
+    "department": "bakery",
+    "tile": 24,
+    "unit": "g"
+  }
+}

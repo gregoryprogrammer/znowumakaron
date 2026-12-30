@@ -1,7 +1,7 @@
-import { recipes, type Amounts, type Product } from '../data/recipes';
+import type { Amounts } from '../data/recipes';
 import { departments, type Item } from '../data/route';
 import { shops } from '../data/stores';
-import { groceries, groceryId } from '../data/products';
+import { groceries, groceryId, recipes } from './catalog';
 
 type BookState = {
   favorites: string[];
@@ -79,7 +79,10 @@ function readState(): BookState {
         (r) => basket[r.slug] && basket[r.slug] * 2 !== raw.basket[r.slug],
       );
       next.bought = next.bought.filter(
-        (id) => !changed.some((r) => r.ingredients[id as Product] != null),
+        (id) =>
+          !changed.some((r) =>
+            r.ingredients.some((item) => item.product === id && item.amount !== null),
+          ),
       );
     }
     return next;
@@ -133,8 +136,7 @@ export function totals() {
   for (const recipe of recipes) {
     const factor = state.basket[recipe.slug];
     if (!factor) continue;
-    for (const [key, n] of Object.entries(recipe.ingredients)) {
-      const id = key as Product;
+    for (const { product: id, amount: n } of recipe.ingredients) {
       result[id] = n === null ? null : (result[id] ?? 0) + n * factor;
     }
   }
@@ -156,7 +158,7 @@ export function updateBasket(slug: string, factor: number) {
   state.bought = state.bought.filter(
     (id) =>
       state.extras.some((item) => item.id === id) ||
-      (Object.hasOwn(after, id) && before[id as Product] === after[id as Product]),
+      (Object.hasOwn(after, id) && before[id] === after[id]),
   );
   persist();
 }

@@ -1,25 +1,28 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+
 interface Props {
-  author: 'wspólny';
+  author: CollectionEntry<'recipes'>['data']['author'];
 }
 
 const { author } = Astro.props;
+const labels = { wspólny: 'Nasz wspólny przepis', Sandra: 'Przepis Sandry', Grzegorz: 'Przepis Grzegorza' };
 ---
 <div class="signature" data-author={author}>
-  <span>Nasz wspólny przepis</span>
+  <span>{labels[author]}</span>
   <svg viewBox="0 0 82 42" aria-hidden="true">
-    <g transform="translate(1 0) scale(.9)" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    {author !== 'Grzegorz' && <g transform={author === 'Sandra' ? 'translate(26 0) scale(.9)' : 'translate(1 0) scale(.9)'} stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path d="M13 16 4 3M20 15l4-13"/>
     <circle cx="4" cy="3" r="1.7" fill="currentColor"/>
     <circle cx="24" cy="2" r="1.7" fill="currentColor"/>
 <path d="M30 26c0 8-6 14-14 14A14 14 0 1 1 30 26ZM6 16q15 3 21 18M3 20q13 2 21 17M2 24q12 2 18 15M4 33l6-6M7 36l7-6M11 39l6-6M13 18q3-4 9-5M17 20q5-4 9-4M21 23q2-3 7-4M24 26q3-3 5-3"/>
-</g>
-    <path d="M10 35c18 6 25-16 31-10 5 5-12 12-6 13 8 2 17-3 24-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/>
-    <g transform="translate(48 7) scale(2)" shape-rendering="crispEdges">
+</g>}
+    {author === 'wspólny' && <path d="M10 35c18 6 25-16 31-10 5 5-12 12-6 13 8 2 17-3 24-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/>}
+    {author !== 'Sandra' && <g transform={author === 'Grzegorz' ? 'translate(28 7) scale(2)' : 'translate(48 7) scale(2)'} shape-rendering="crispEdges">
 <path fill="#792e20" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1Z"/>
 <path fill="#c33823" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1Z"/>
 <path fill="#ec603a" d="M2 1h3v1h1v1h1V2h1V1h3v2h-1v2H9v1H8v1H7v1H5V7H3V6H2V5H1V2h1Z"/>
 <path fill="#fff1ba" d="M2 2h2v1H3v1H2zM8 2h1v1H8Z"/>
-</g>
+</g>}
     </svg>
 </div>

@@ -1,0 +1,62 @@
+{
+  "order": 1,
+  "title": "Pankejki z serkiem wiejskim",
+  "author": "wspólny",
+  "meal": "Śniadanie",
+  "difficulty": "Łatwy",
+  "description": "Nasz wspólny przepis z próbą łyżki i sposobem na cztery plamki.",
+  "baseYield": "około 7 pankejków na śniadanie dla dwóch osób.",
+  "image": "../../assets/pankejki-z-serkiem.webp",
+  "alt": "Siedem pankejków z serkiem wiejskim i smażonymi owocami na talerzu z czerwoną obwódką.",
+  "ingredients": [
+    {
+      "product": "eggs",
+      "amount": 2
+    },
+    {
+      "product": "flour",
+      "amount": 80
+    },
+    {
+      "product": "powder",
+      "amount": 0.5
+    },
+    {
+      "product": "cheese",
+      "amount": 200
+    },
+    {
+      "product": "kefir",
+      "amount": 30,
+      "alternative": "woda gazowana"
+    },
+    {
+      "product": "butter",
+      "amount": null
+    }
+  ],
+  "note": "Patelnię tylko muśnij masłem!",
+  "related": "pankejki-na-mleku",
+  "steps": [
+    {
+      "title": "Wymieszaj składniki",
+      "text": "Najłatwiej zacząć od jajek. Wbij je do miski, wsyp mąkę i proszek do pieczenia. Wymieszaj, a potem dodaj serek wiejski i kefir. Jeśli nie masz kefiru, zastąp go wodą gazowaną. Jeszcze raz dokładnie wymieszaj."
+    },
+    {
+      "title": "Zrób próbę łyżki",
+      "text": "Nabierz trochę ciasta i przechyl łyżkę. Ciasto powinno spływać z łyżki. Na łyżce ma zostać tyle ciasta, żeby całkowicie zakrywało jej powierzchnię. Jeśli masa jest za rzadka, dosyp trochę mąki. Jeśli za gęsta, dolej odrobinę kefiru lub wody gazowanej."
+    },
+    {
+      "title": "Nałóż cztery „plamki”",
+      "text": "Rozgrzej patelnię i tylko lekko muśnij ją masłem. Nałóż cztery „plamki” ciasta, zostawiając między nimi trochę miejsca. Jedna łyżka masy to jeden pankejk."
+    },
+    {
+      "title": "Poczekaj, aż zmatowieją",
+      "text": "Kiedy powierzchnia pankejków zmatowieje, obróć je na drugą stronę. Smaż jeszcze tyle samo czasu i zsuń na talerz. Tak samo usmaż resztę ciasta."
+    },
+    {
+      "title": "Podaj po swojemu",
+      "text": "Grzegorz najbardziej lubi pankejki z syropem klonowym, a Sandra ze smażonymi owocami."
+    }
+  ]
+}

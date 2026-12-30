@@ -2,22 +2,23 @@
 import type { InferGetStaticPropsType } from 'astro';
 import Book from '../../components/Book.astro';
 import Signature from '../../components/Signature.astro';
-import { recipes, ingredientName, quantity, recipeUrl, type Product } from '../../data/recipes';
+import { getCatalog } from '../../data/catalog';
+import { editorUrl, ingredientName, quantity, recipeUrl } from '../../data/recipes';
 
-export function getStaticPaths() {
-  return recipes.map(recipe => ({
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  return catalog.recipes.map(recipe => ({
     params: { slug: recipe.slug },
-    props: { recipe },
+    props: { catalog, recipe },
   }));
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { recipe } = Astro.props;
-const ingredients = Object.keys(recipe.ingredients) as Product[];
-const other = recipes.find(entry => entry.slug !== recipe.slug);
+const { catalog, recipe } = Astro.props;
+const other = catalog.recipes.find(entry => entry.slug === recipe.related);
 ---
 
-<Book title={recipe.title} description={`${recipe.title}. Nasz wspólny przepis z próbą łyżki i sposobem na cztery plamki.`}>
+<Book catalog={catalog} title={recipe.title} description={`${recipe.title}. ${recipe.description}`}>
   <main class="wrap" data-recipe={recipe.slug}>
     <section class="hero">
       <div class="art" aria-hidden="true">
@@ -29,9 +30,9 @@ const other = recipes.find(entry => entry.slug !== recipe.slug);
         <h1>{recipe.title}</h1>
         <Signature author={recipe.author} />
         <div class="meta">
-          <span><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg>Śniadanie</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg>{recipe.meal}</span>
 
-          <span><svg class="ico" aria-hidden="true"><use href="#i-level"/></svg>Łatwy</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-level"/></svg>{recipe.difficulty}</span>
         </div>
         <div class="actions">
           <button class="solid" data-add>
@@ -45,6 +46,9 @@ const other = recipes.find(entry => entry.slug !== recipe.slug);
             <svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>
           </button>
         </div>
+        <a class="edit-recipe" href={editorUrl(recipe.slug)}>
+          <svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>Edytuj przepis
+        </a>
       </div>
     </section>
     <div class="sep" aria-hidden="true"><span></span><svg width="48" height="24" viewBox="0 0 48 24" fill="currentColor"><path d="M24 21C10 13 16 3 23 10 29-1 40 6 24 21ZM9 13Q1 13 1 7Q8 7 9 13ZM9 18Q3 16 1 21Q8 22 9 18ZM39 13Q47 13 47 7Q40 7 39 13ZM39 18Q45 16 47 21Q40 22 39 18Z"/></svg><span></span></div>
@@ -61,19 +65,19 @@ const other = recipes.find(entry => entry.slug !== recipe.slug);
         </div>
         <p class="base-yield"><strong>1×</strong><span>to {recipe.baseYield}</span></p>
         <ul id="food">
-          {ingredients.map(id => (
+          {recipe.ingredients.map(({ product: id, amount }) => (
             <li>
               <label>
                 <input type="checkbox" data-product={id} />
-                <span class="item"><span>{ingredientName(id, [recipe])}</span><i></i><b>{quantity(id, recipe.ingredients[id] ?? null)}</b></span>
+                <span class="item"><span>{ingredientName(id, catalog.groceries, [recipe])}</span><i></i><b>{quantity(catalog.groceries[id], amount)}</b></span>
               </label>
             </li>
           ))}
         </ul>
-        <aside class="note">
+        {recipe.note && <aside class="note">
           <svg width="46" height="58" viewBox="0 0 46 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1" aria-hidden="true"><path d="M40 52Q1 43 13 7M3 17 14 4l5 15"/></svg>
-          <span>Patelnię tylko muśnij masłem!</span>
-        </aside>
+          <span>{recipe.note}</span>
+        </aside>}
         {other && (
           <a class="alternative" href={recipeUrl(other.slug)}>
             <img width="74" height="74" src={other.image.src} alt="" />

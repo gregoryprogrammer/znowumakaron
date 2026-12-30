@@ -1,5 +1,6 @@
-import { groceries, routeProductId } from '../data/products';
-import { recipes, products, quantity, ingredientName, type Product } from '../data/recipes';
+import { downloadJson } from './download';
+import { groceries, recipes, routeProductId } from './catalog';
+import { quantity, ingredientName } from '../data/recipes';
 import {
   departmentName,
   sectionFor,
@@ -60,13 +61,12 @@ function orderedItems(items: Item[], full = false) {
 
 function getItems() {
   const dishes = recipes.filter((r) => state.basket[r.slug]);
-  const items: Item[] = Object.entries(totals()).map(([key, n]) => {
-    const id = key as Product;
+  const items: Item[] = Object.entries(totals()).map(([id, n]) => {
     return {
       id,
-      name: ingredientName(id, dishes),
-      amount: quantity(id, n),
-      department: products[id].department,
+      name: ingredientName(id, groceries, dishes),
+      amount: quantity(groceries[id], n),
+      department: groceries[id].department,
     };
   });
   // Jeśli dopisano składnik dania ręcznie, oba wpisy mają to samo miejsce na trasie.
@@ -99,18 +99,11 @@ function finish() {
 function exportRoute() {
   if (!draft) return;
   const shop = currentShop();
-  const data = JSON.stringify(storeFile(shop.name, draft), null, 2) + '\n';
-  const file = new Blob([data], { type: 'application/json;charset=utf-8' });
-  const link = el('a');
-  link.href = URL.createObjectURL(file);
-  link.download = shop.id + '.json';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  const filename = shop.id + '.json';
+  downloadJson(filename, storeFile(shop.name, draft));
   previews.set(shop.id, draft);
   finish();
-  notify('Podgląd trasy do odświeżenia strony. Plik: ' + link.download);
+  notify('Podgląd trasy do odświeżenia strony. Plik: ' + filename);
 }
 
 // Wiersze stanowią osobne grupy dla działów i produktów z każdego działu.

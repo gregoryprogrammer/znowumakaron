@@ -1,4 +1,5 @@
-import { recipes, recipeUrl, quantity, type Product } from '../data/recipes';
+import { recipeUrl, quantity } from '../data/recipes';
+import { recipes, groceries } from './catalog';
 import {
   state,
   maxMultiplier,
@@ -50,11 +51,11 @@ function refresh() {
   document.querySelector<HTMLButtonElement>('#less')!.disabled = factor <= 1;
   document.querySelector<HTMLButtonElement>('#more')!.disabled = factor >= maxMultiplier;
   for (const box of document.querySelectorAll<HTMLInputElement>('[data-product]')) {
-    const id = box.dataset.product as Product;
+    const id = box.dataset.product!;
     box.checked = state.prepared.includes(current.slug + ':' + id);
     box.closest('label')!.querySelector('b')!.textContent = quantity(
-      id,
-      current.ingredients[id] ?? null,
+      groceries[id],
+      current.ingredients.find((item) => item.product === id)!.amount,
       factor,
     );
   }
@@ -68,7 +69,7 @@ function favorites() {
     link.href = recipeUrl(r.slug);
     link.className = 'entry';
     const img = new Image(56, 56);
-    img.src = r.image.src;
+    img.src = r.image;
     img.alt = '';
     link.append(img, r.title);
     view.append(link);
@@ -77,12 +78,8 @@ function favorites() {
 
 function cooking(index: number) {
   if (!current) return;
-  const steps = current.steps;
+  const steps = document.querySelectorAll('#przygotowanie ol > li');
   modal('Krok ' + (index + 1) + ' z ' + steps.length);
-  const h = document.createElement('h3');
-  h.textContent = steps[index].title;
-  const p = document.createElement('p');
-  p.textContent = steps[index].text;
   const controls = document.createElement('div');
   controls.className = 'controls';
   const prev = document.createElement('button'),
@@ -100,7 +97,7 @@ function cooking(index: number) {
     } else cooking(index + 1);
   };
   controls.append(prev, next);
-  view.append(h, p, controls);
+  view.append(...Array.from(steps[index].children, (child) => child.cloneNode(true)), controls);
   next.focus();
 }
 panel.querySelector<HTMLButtonElement>('.dismiss')!.onclick = () => panel.close();

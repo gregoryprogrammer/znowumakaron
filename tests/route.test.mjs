@@ -13,8 +13,11 @@ import {
   removeDepartment,
   sectionFor,
 } from '../src/data/route.ts';
-import { groceries, groceryId, routeProductId } from '../src/data/products.ts';
+import { createProductIndex } from '../src/data/products.ts';
+import groceries from '../src/content/products.json' with { type: 'json' };
 import config from '../src/data/stores/lidl-braniborska.json' with { type: 'json' };
+
+const { groceryId, routeProductId } = createProductIndex(groceries);
 
 function item(id) {
   return { id, name: groceries[id].name, amount: '1 szt.', department: groceries[id].department };

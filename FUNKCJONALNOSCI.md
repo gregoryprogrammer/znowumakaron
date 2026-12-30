@@ -10,7 +10,7 @@ W [katalogu Astro](src/pages/przepisy/index.astro) są dwa wspólne przepisy na 
 
 [Lista zakupów](src/pages/zakupy.astro) grupuje produkty według działów, pokazuje ilustracje, postęp i wybrane przepisy. Ręczne wpisy pozostają osobne, również gdy mają tę samą nazwę co składnik przepisu. Można je usunąć niezależnie od dań. Zmiana ilości składnika w przepisie nie wpływa na odhaczenie ręcznego wpisu.
 
-[Lidl - Braniborska](src/data/stores/lidl-braniborska.json) to pierwsza trasa w repozytorium. Działy w kolejności przejścia to pieczywo, owoce, warzywa, sery, nabiał, mrożonki, makarony i jajka. Kolejność produktów w każdym dziale określamy osobno. Spiżarnia i pozostałe działy spoza trasy pojawiają się w razie potrzeby na końcu. Rozbudowane filtry i synchronizacja należą do kolejnych etapów. W tej wersji przepisy i produkty opisujemy w [TypeScripcie](src/data/recipes.ts). Decyzja o docelowym formacie pozostaje otwarta.
+[Lidl - Braniborska](src/data/stores/lidl-braniborska.json) to pierwsza trasa w repozytorium. Działy w kolejności przejścia to pieczywo, owoce, warzywa, sery, nabiał, mrożonki, makarony i jajka. Kolejność produktów w każdym dziale określamy osobno. Spiżarnia i pozostałe działy spoza trasy pojawiają się w razie potrzeby na końcu. Rozbudowane filtry i synchronizacja należą do kolejnych etapów. Przepisy i produkty zapisujemy w [plikach JSON](README.md#jak-dodać-lub-zmienić-przepis).
 
 ## Ustalenia
 
@@ -99,22 +99,15 @@ Przykład dla trzech obiadów pokazuje różnicę między ilością potrzebną d
 
 Projekt korzysta z Astro, TypeScript i CSS. GitHub Actions buduje statyczną stronę dla GitHub Pages. Szczegóły uruchomienia i publikacji są w [README](README.md).
 
-### Proponowany model katalogu
+### Katalog produktów i przepisów
 
-| Element | Dane i powiązania |
-| --- | --- |
-| Produkt | Stały identyfikator, nazwa, kategoria, jednostka bazowa, ilustracja i opcjonalna wielkość opakowania |
-| Kategoria produktu | Identyfikator, nazwa i domyślna kolejność na liście |
-| Jednostka | Nazwa, symbol i ewentualne przeliczniki |
-| Przepis | Identyfikator, nazwa, autorstwo (Grzegorz, Sandra lub oboje), opis ilości przy 1×, czas przygotowania, trudność, ilustracja, opcjonalna wskazówka i tagi |
-| Składnik | Odwołanie do produktu w przepisie, ilość i jednostka |
-| Krok przygotowania | Pozycja w kolejności i treść instrukcji |
+Dane w repozytorium wczytują dwie [kolekcje Astro](src/content.config.ts). Zod sprawdza strukturę i pozwala wyprowadzić typy TypeScript.
 
-Przepisy powinny odwoływać się do tego samego produktu przez stały identyfikator, np. `parmezan`. Dzięki temu zmiana nazwy produktu nie rozbije sumowania ani zapisanych tras. Przy publikacji warto sprawdzać poprawność danych i wykrywać odwołania do nieistniejących produktów.
+- [Produkty](src/content/products.json) mają stałe identyfikatory, nazwy, domyślne działy i opcjonalne ikony. Składnik przepisu wymaga jednostki. Po zmianie nazwy ten sam identyfikator nadal łączy produkt z daniami i trasami.
+- [Każdy przepis](src/content/recipes/) ma własny plik JSON. Przechowujemy w nim autorstwo, opis porcji dla 1×, rodzaj posiłku (śniadanie, obiad, kolacja lub uniwersalny), trudność, opcjonalną ilustrację, składniki z ilościami i ewentualnymi zamiennikami oraz kolejne kroki. Możemy dołączyć wskazówkę i polecić inny przepis.
+- [Budowanie katalogu](src/data/catalog.ts) wykrywa m.in. nieznane produkty, powtórzone składniki i błędne odsyłacze do przepisów. Zmiany publikujemy po wysłaniu plików do repozytorium. [Edytor przepisów](README.md#edytor-na-stronie) umożliwia tworzenie i zmianę dań, dodawanie, usuwanie i porządkowanie składników oraz kroków, podgląd i pobranie pojedynczego pliku JSON. Ilustrację i jej opis uzupełniamy po dodaniu przepisu do repozytorium. Do tego czasu strona pokazuje talerz z sercem. Edycja przepisu zachowuje dotychczasową ilustrację i opis. Formularz nie zapisuje zmian w repozytorium.
 
-Najbardziej skłaniamy się ku **Astro Content Collections**, ale decyzja jeszcze nie zapadła. Każdy przepis miałby osobny plik Markdown ze składnikami w nagłówku i opisem przygotowania w treści. Produkty i kategorie trzymalibyśmy w JSON. Schematy Zod służyłyby do walidacji danych, a Astro wyprowadzałoby z nich typy TypeScript.
-
-Rozważaliśmy także pliki TypeScript i bazę **SQLite** odczytywaną podczas budowania strony. Bazę można przechowywać jako plik `.db` albo tworzyć podczas kompilacji ze skryptów SQL, których zmiany łatwiej przejrzeć w Git. Astro może wygenerować z tych danych strony HTML oraz JSON do filtrowania i obliczeń.
+W przyszłości możemy dodać czas przygotowania, tagi, przeliczniki jednostek i wielkości opakowań.
 
 ### Dane zmienne i prywatność
 
@@ -127,7 +120,7 @@ Wybór dań, mnożniki, ręcznie dodane pozycje, odhaczenia i wybór placówki m
 ## Otwarte decyzje
 
 1. Czy opublikowane przepisy mogą być publiczne? Jak oboje uzyskamy dostęp do prywatnej listy?
-2. Czy wybieramy Astro Content Collections? Jak zapisujemy jednostki, przeliczniki i wielkości opakowań?
+2. Jak zapiszemy przeliczniki jednostek i wielkości opakowań?
 3. Czy ręczne wpisy łączyć ze składnikami z przepisów, gdy da się porównać jednostki?
 4. Czy po włączeniu synchronizacji wybór aktywnego sklepu będzie wspólny, czy osobny na każdym telefonie?
 5. Którą usługę wybrać? Jak pogodzić jednoczesne zmiany, zwłaszcza po pracy bez internetu?

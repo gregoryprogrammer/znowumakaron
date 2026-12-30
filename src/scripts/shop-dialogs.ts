@@ -1,4 +1,5 @@
-import { groceries, groceryId, normalize, routeProductId } from '../data/products';
+import { normalize } from '../data/products';
+import { groceries, groceryId, routeProductId } from './catalog';
 import {
   addRouteProduct,
   availableSections,

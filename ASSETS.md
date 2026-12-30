@@ -17,6 +17,7 @@ Oba pliki TTF pobraliśmy z Google Fonts i udostępniamy z własnej domeny. Przy
 
 | Zasób | Pochodzenie i sposób użycia |
 | --- | --- |
+| [Talerz z sercem](src/assets/talerz.svg) | Prosty rysunek SVG przygotowany w kodzie projektu z pomocą AI. Służy jako ilustracja tymczasowa dla nowych dań. |
 | [Ilustracje kuchenne](src/assets/kuchnia.jpg) | Obraz wygenerowany w ChatGPT na potrzeby okładki i zapisany jako JPEG. Cztery części przedstawiają pomidory z bazylią, łyżkę na ściereczce, cytrynę z czosnkiem i spaghetti. CSS kadruje również listki bazylii z tej samej ilustracji. |
 | [Ilustracje dań](docs/ilustracje-dan.webp) | Dziewięć dań wygenerowanych w ChatGPT na potrzeby makiety katalogu. Obraz zapisaliśmy w formacie WebP. W dokumentacji służy jako wzór okrągłych kompozycji. |
 | [Pankejki z serkiem wiejskim](src/assets/pankejki-z-serkiem.webp) i [pankejki na mleku](src/assets/pankejki-na-mleku.webp) | Dwa talerze wygenerowane w ChatGPT na podstawie wzorca ilustracji dań. Z jednej planszy wyodrębniliśmy dwie ilustracje. Na drugim talerzu w ChatGPT poprawiliśmy ułożenie syropu klonowego. Obie ilustracje zapisaliśmy jako kwadratowe obrazy WebP o boku 887 px. Każdy talerz pokazuje siedem pankejków. W wersji z serkiem podajemy je ze smażonymi owocami, a w mlecznej z samym syropem klonowym. |

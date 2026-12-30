@@ -1508,3 +1508,72 @@ body {
     min-height: auto;
   }
 }
+
+/* Edytor przepisów */
+.catalog .masthead {
+  padding-bottom: 10px;
+}
+.catalog .add-recipe {
+  color: var(--red);
+  border-color: currentColor;
+  min-height: 44px;
+  margin-top: 26px;
+}
+.edit-card {
+  position: absolute;
+  right: 5%;
+  top: min(9.5vw, 112px);
+  width: 42px;
+  height: 42px;
+}
+.edit-card .ico,
+.edit-recipe .ico {
+  width: 19px;
+  height: 19px;
+}
+.edit-recipe {
+  font-size: 14px;
+  min-height: 42px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.cards article:nth-child(odd) {
+  border-left: 0;
+}
+.cards article:nth-child(n + 3) {
+  margin-top: 30px;
+}
+@media (max-width: 760px) {
+  .catalog .masthead {
+    padding-bottom: 10px;
+  }
+  .catalog .add-recipe {
+    margin-top: 17px;
+    min-height: 40px;
+  }
+  .cards article:nth-child(n + 3) {
+    margin: 0;
+  }
+  .edit-card {
+    right: 0;
+    top: calc(50% - 18px);
+    width: 35px;
+    height: 36px;
+  }
+  .cards .like {
+    top: calc(50% - 60px);
+  }
+  .cards .quick-add {
+    top: calc(50% + 24px);
+  }
+  .hero .edit-recipe {
+    margin: 6px auto 0;
+  }
+}
+@media print {
+  .edit-card,
+  .edit-recipe,
+  .add-recipe {
+    display: none;
+  }
+}

@@ -1,13 +1,15 @@
 ---
 import Book from '../components/Book.astro';
 import Signature from '../components/Signature.astro';
-import { recipes, recipeUrl } from '../data/recipes';
+import { getCatalog } from '../data/catalog';
+import { recipeUrl } from '../data/recipes';
 import { shops } from '../data/stores';
 import '../styles/shopping.css';
 const catalog = import.meta.env.BASE_URL.replace(/\/$/, '') + '/przepisy/';
+const book = await getCatalog();
 ---
 
-<Book shopping title="Lista zakupów" description="Składniki z przepisów i dodatkowe zakupy w kolejności alejek w Twoim sklepie.">
+<Book catalog={book} shopping title="Lista zakupów" description="Składniki z przepisów i dodatkowe zakupy w kolejności alejek w Twoim sklepie.">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 7l4-4 4 4M7 3v18m6-4 4 4 4-4m-4 4V3"/></symbol>
     <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -62,7 +64,7 @@ const catalog = import.meta.env.BASE_URL.replace(/\/$/, '') + '/przepisy/';
       <aside>
         <section>
           <h2>Wybrane przepisy</h2>
-          {recipes.map(recipe => (
+          {book.recipes.map(recipe => (
             <div class="meal" data-meal={recipe.slug} hidden>
               <a href={recipeUrl(recipe.slug)}>
                 <img width="80" height="80" loading="lazy" src={recipe.image.src} alt="" />
