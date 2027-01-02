@@ -76,20 +76,49 @@ export function chooseShop() {
   view.querySelector<HTMLButtonElement>('[aria-current]')?.focus();
 }
 
+const sheets = import.meta.glob<string>('../assets/zakupy/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
 export function illustration(id: string) {
   const tile = groceries[id]?.tile;
   const food = el('i', 'food');
   food.setAttribute('aria-hidden', 'true');
   if (tile === undefined) {
     food.append(icon('basket'));
-  } else {
-    const size = tile < 9 ? 3 : 4;
-    const pos = tile < 9 ? tile : tile - 9;
-    food.classList.add(size === 4 ? 'pantry' : 'illustrated');
-    food.style.backgroundPosition =
-      ((pos % size) * 100) / (size - 1) + '% ' + (Math.floor(pos / size) * 100) / (size - 1) + '%';
+    return food;
   }
+  let size: number;
+  let pos: number;
+  if (Array.isArray(tile)) {
+    size = 6;
+    pos = tile[1];
+    food.style.backgroundImage = `url("${sheets['../assets/zakupy/' + tile[0] + '.webp']}")`;
+    food.style.backgroundSize = '600%';
+  } else {
+    size = tile < 9 ? 3 : 4;
+    pos = tile < 9 ? tile : tile - 9;
+    food.classList.add(size === 4 ? 'pantry' : 'illustrated');
+  }
+  food.style.backgroundPosition =
+    ((pos % size) * 100) / (size - 1) + '% ' + (Math.floor(pos / size) * 100) / (size - 1) + '%';
   return food;
+}
+
+const productsByName = Object.entries(groceries).sort(([, a], [, b]) =>
+  a.name.localeCompare(b.name, 'pl'),
+);
+
+function previewProduct(input: HTMLInputElement, route: Route) {
+  const preview = el('span', 'product-preview');
+  input.after(preview);
+  input.addEventListener('input', () => {
+    const id = routeProductId(route, input.value);
+    preview.replaceChildren();
+    if (groceries[id]) preview.append(illustration(id));
+  });
 }
 type RouteEntry = { id: string; name: string; section: Department };
 
@@ -147,7 +176,8 @@ export function editRouteProductDialog(route: Route, changed: OnChange, entry?: 
     form.append(actions);
   } else {
     const assigned = new Set(route.sections.flatMap((key) => route.products[key] ?? []));
-    for (const [id, { name }] of Object.entries(groceries)) {
+    previewProduct(product, route);
+    for (const [id, { name }] of productsByName) {
       if (!assigned.has(id)) options.append(new Option(name, name));
     }
     let chosen = '';
@@ -201,7 +231,8 @@ export function addProduct(route: Route) {
   const amount = form.querySelector<HTMLInputElement>('[name=amount]')!;
   const section = form.querySelector('select')!;
   const options = form.querySelector('datalist')!;
-  for (const [id, product] of Object.entries(groceries)) {
+  previewProduct(product, route);
+  for (const [id, product] of productsByName) {
     const name = route.productNames?.[id] ?? product.name;
     options.append(new Option(name, name));
   }

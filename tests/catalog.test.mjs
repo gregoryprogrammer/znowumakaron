@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { createProductIndex } from '../src/data/products.ts';
 import { ingredientName, quantity, validateIngredients } from '../src/data/recipes.ts';
 import products from '../src/content/products.json' with { type: 'json' };
@@ -44,4 +45,25 @@ test('Podpowiedzi rozróżniają produkty po znormalizowanej nazwie', () => {
     () => createProductIndex({ ...products, duplicate: { name: 'Maka', department: 'pantry' } }),
     /Powtórzona nazwa/,
   );
+});
+
+test('Zakupy zachowują jednostki i odróżniają warianty produktów', () => {
+  const { groceryId } = createProductIndex(products);
+  const product = (name) => products[groceryId(name)];
+  assert.equal(product('jablka').unit, 'kg');
+  assert.equal(product('Croissant maślany').unit, 'szt.');
+  assert.equal(product('Jaja ekologiczne').unit, 'op.');
+  assert.equal(product('Maliny świeże').department, 'fruit');
+  assert.equal(product('Maliny mrożone').department, 'frozen');
+  assert.notDeepEqual(product('Tofu naturalne').tile, product('tofu wedzone').tile);
+  assert.notDeepEqual(product('Skyr naturalny').tile, product('Skyr waniliowy').tile);
+});
+
+test('Pola ilustracji wskazują istniejące arkusze zakupów', () => {
+  for (const { name, tile } of Object.values(products)) {
+    if (!Array.isArray(tile)) continue;
+    const [sheet, position] = tile;
+    assert.ok(existsSync(new URL(`../src/assets/zakupy/${sheet}.webp`, import.meta.url)), name);
+    assert.ok(Number.isInteger(position) && position >= 0 && position < 36, name);
+  }
 });

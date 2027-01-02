@@ -6,14 +6,53 @@
       "name": "Pieczywo",
       "products": [
         "bread",
-        "croutons"
+        "lumberjackBread",
+        "speltBread",
+        "twistedBread",
+        "baguette",
+        "longFermentedRoll",
+        "fitnessRoll",
+        "mountainRoll",
+        "milkRoll",
+        "speltRoll",
+        "parisianRoll",
+        "saltimboccaRoll",
+        "potatoRoll",
+        "pretzel",
+        "butterCroissant",
+        "nutCroissant",
+        "pistachioCroissant",
+        "pistachioDoughnut",
+        "croutons",
+        "pinsa",
+        "wholegrainTortillas"
       ]
     },
     {
       "id": "fruit",
       "name": "Owoce",
       "products": [
-        "strawberries"
+        "strawberries",
+        "blueberries",
+        "raspberries",
+        "cherries",
+        "grapes",
+        "apples",
+        "pears",
+        "apricots",
+        "peaches",
+        "nectarines",
+        "plums",
+        "bananas",
+        "avocado",
+        "kiwi",
+        "lemons",
+        "limes",
+        "oranges",
+        "mandarins",
+        "grapefruits",
+        "watermelon",
+        "melons"
       ]
     },
     {
@@ -21,11 +60,53 @@
       "name": "Warzywa",
       "products": [
         "tomatoes",
+        "cucumbers",
+        "fieldCucumbers",
+        "peppers",
+        "miniPeppers",
+        "zucchini",
         "onion",
+        "yellowOnion",
+        "redOnion",
+        "peeledOnion",
+        "shallots",
         "garlic",
+        "potatoes",
+        "sweetPotatoes",
+        "carrots",
+        "parsleyRoot",
+        "celeriac",
+        "leek",
+        "soupVegetables",
+        "beets",
+        "cookedBeets",
+        "broccoli",
+        "cauliflower",
+        "brusselsSprouts",
+        "kohlrabi",
+        "cabbage",
+        "pakChoi",
+        "waxBeans",
+        "asparagus",
+        "rhubarb",
         "mushrooms",
+        "oysterMushrooms",
+        "chanterelles",
+        "radishes",
+        "crispLettuce",
+        "romaine",
+        "mixedSalad",
+        "arugulaMix",
+        "babySpinach",
+        "sprouts",
+        "springOnion",
+        "chives",
         "basil",
-        "parsley"
+        "mint",
+        "parsley",
+        "mixedHerbs",
+        "picklingSet",
+        "fermentedCucumbers"
       ]
     },
     {
@@ -33,7 +114,37 @@
       "name": "Sery",
       "products": [
         "cheese",
-        "parmesan"
+        "lightCottageCheese",
+        "leanCurd",
+        "smokedCurd",
+        "cheesecakeCurd",
+        "creamCheese",
+        "italianCreamCheese",
+        "pureSpread",
+        "almette",
+        "mozzarella",
+        "lightMozzarella",
+        "burrata",
+        "stracciatella",
+        "ricotta",
+        "mascarpone",
+        "mascarponeGorgonzola",
+        "feta",
+        "saladCheese",
+        "halloumi",
+        "camembert",
+        "cambozola",
+        "gorgonzola",
+        "nutCheese",
+        "smokedCheese",
+        "goudaSlices",
+        "maasdamerSlices",
+        "radamer",
+        "cheddar",
+        "gruyere",
+        "parmesan",
+        "granaPadano",
+        "pecorino"
       ]
     },
     {
@@ -41,29 +152,300 @@
       "name": "Nabiał",
       "products": [
         "milk",
+        "farmMilk",
         "kefir",
+        "naturalYogurt",
+        "greekYogurt",
+        "plainSkyr",
+        "vanillaSkyr",
+        "sourCream12",
+        "sourCream18",
         "cream",
+        "cream30",
         "butter"
+      ]
+    },
+    {
+      "id": "chilled",
+      "name": "Produkty chłodzone",
+      "products": [
+        "plainVegangurt",
+        "fruitVegangurt",
+        "plantOnDessert",
+        "tofu",
+        "naturalTofu",
+        "smokedTofu",
+        "plantBurger",
+        "hummus",
+        "puffPastry"
+      ]
+    },
+    {
+      "id": "meat",
+      "name": "Mięso i ryby",
+      "products": [
+        "chickenFillet",
+        "turkeyGiblets",
+        "mincedMeat",
+        "bakedHam",
+        "bresaola",
+        "salami",
+        "krakowska",
+        "zywiecka",
+        "kabanosy",
+        "smokedSnacks",
+        "smokedMackerel"
       ]
     },
     {
       "id": "frozen",
       "name": "Mrożonki",
-      "products": []
+      "products": [
+        "frozenBlueberries",
+        "frozenRaspberries",
+        "frozenStrawberries",
+        "frozenCherries",
+        "babyCarrotsOrPeas",
+        "fries",
+        "gyoza",
+        "familyIceCream",
+        "grycanIceCream",
+        "iceCreamSandwich",
+        "magnum"
+      ]
     },
     {
       "id": "pasta",
       "name": "Makarony",
       "products": [
         "spaghetti",
-        "gnocchi"
+        "eggNoodles",
+        "orzo",
+        "gnocchi",
+        "tortelloni",
+        "asianNoodles",
+        "ramen",
+        "udon"
       ]
     },
     {
       "id": "eggs",
       "name": "Jajka",
       "products": [
-        "eggs"
+        "eggs",
+        "organicEggs"
+      ]
+    },
+    {
+      "id": "pantry",
+      "name": "Spiżarnia",
+      "products": [
+        "rice",
+        "groats",
+        "panko",
+        "rolledOats",
+        "granola",
+        "crunchyMuesli",
+        "inkaMuesli",
+        "puffedGrains",
+        "peanutButter",
+        "honey",
+        "syrup",
+        "fruitJam",
+        "plumJam",
+        "fruitPuree",
+        "mangoPuree"
+      ]
+    },
+    {
+      "id": "custom-pieczenie",
+      "name": "Mąki i dodatki do pieczenia",
+      "products": [
+        "flour",
+        "cakeFlour450",
+        "flour550",
+        "szymanowskaFlour",
+        "speltFlour",
+        "casterSugar",
+        "icingSugar",
+        "powder",
+        "bakingSoda",
+        "instantYeast",
+        "citricAcid",
+        "cocoa",
+        "pudding",
+        "jelly",
+        "savoiardi"
+      ]
+    },
+    {
+      "id": "custom-bakalie",
+      "name": "Bakalie i nasiona",
+      "products": [
+        "softDates",
+        "flavoredDates",
+        "driedFruit",
+        "driedMango",
+        "driedPapaya",
+        "coconutChips",
+        "almonds",
+        "roastedHazelnuts",
+        "pecans",
+        "cashews",
+        "chiliCashews",
+        "caramelNuts",
+        "honeyNuts",
+        "pumpkinSeeds",
+        "sunflowerSeeds"
+      ]
+    },
+    {
+      "id": "custom-przyprawy",
+      "name": "Przyprawy i buliony",
+      "products": [
+        "salt",
+        "seasoning",
+        "blackPepper",
+        "groundCinnamon",
+        "driedBasil",
+        "bayLeaves",
+        "marjoram",
+        "provencalHerbs",
+        "kamisHerbs",
+        "rozkosznySpices",
+        "rozkosznyTopping",
+        "broth",
+        "jarBroth"
+      ]
+    },
+    {
+      "id": "custom-przetwory",
+      "name": "Przetwory i konserwy",
+      "products": [
+        "cannedTomatoes",
+        "passata",
+        "tomatoPaste",
+        "semiDriedTomatoes",
+        "tomatoSoup",
+        "cannedVegetables",
+        "bonduelleBeans",
+        "cannellini",
+        "chickpeas",
+        "pickledCucumbers",
+        "gherkins",
+        "flavoredGherkins",
+        "greenOlives",
+        "chiliOlives",
+        "stuffedOlives",
+        "vegetableSpread",
+        "krakusCannedMeat",
+        "mackerelFillets",
+        "tuna"
+      ]
+    },
+    {
+      "id": "custom-sosy",
+      "name": "Oleje i sosy",
+      "products": [
+        "oliveOil",
+        "kujawskiOil",
+        "vinegar",
+        "mayo",
+        "lightMayo",
+        "mustard",
+        "ketchup",
+        "pesto",
+        "sriracha",
+        "blueDragonSauce",
+        "sauceOrPaste",
+        "curryPaste",
+        "asianPaste",
+        "coconutMilk"
+      ]
+    },
+    {
+      "id": "custom-kawa-herbata",
+      "name": "Kawa i herbata",
+      "products": [
+        "groundCoffee",
+        "lavazzaOro",
+        "dilmahTea",
+        "teekanne"
+      ]
+    },
+    {
+      "id": "snacks",
+      "name": "Słodycze",
+      "products": [
+        "milkChocolate",
+        "hazelnutChocolate",
+        "fruitNutChocolate",
+        "dessertChocolate",
+        "darkChocolate74",
+        "darkChocolate85",
+        "milka",
+        "sunRice",
+        "alpineMarshmallows",
+        "merci",
+        "raffaello",
+        "michaszki",
+        "gummyBears",
+        "chocolateRaspberries",
+        "chocolateFruit",
+        "chocolateRaisinsOrNuts",
+        "proteinBar",
+        "cashewBars",
+        "sixPackBars",
+        "twix",
+        "kinderCrispy",
+        "princePolo",
+        "elitesseWafer",
+        "rogerWafer",
+        "bellCookies",
+        "leibnizMini",
+        "sasanki",
+        "katarzynki",
+        "filledGingerbread",
+        "chocolateGingerbread",
+        "chocolateRiceCakes"
+      ]
+    },
+    {
+      "id": "custom-przekaski",
+      "name": "Słone przekąski i wafle",
+      "products": [
+        "riceCakes",
+        "grainWafers",
+        "cornPuffs",
+        "lajkonikPuffs",
+        "lajkonikSnacks",
+        "pretzelMix",
+        "breadsticks",
+        "crackers",
+        "tortillaChips",
+        "lentilChips"
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Napoje",
+      "products": [
+        "almondDrink",
+        "oatDrink",
+        "soyDrink",
+        "smoothie",
+        "orangeJuice",
+        "pressedJuice",
+        "clementineJuice",
+        "kombucha",
+        "coke",
+        "zeroSoda",
+        "kozelZero",
+        "zateckyZero",
+        "sparklingWater",
+        "stillWater",
+        "muszynia",
+        "naleczowianka"
       ]
     }
   ]

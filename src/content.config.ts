@@ -12,7 +12,13 @@ const products = defineCollection({
     name: text,
     department: z.enum(Object.keys(departments) as BuiltinDepartment[]),
     unit: text.optional(),
-    tile: z.int().min(0).max(24).optional(),
+    tile: z.union([
+      z.int().min(0).max(24),
+      z.tuple([
+        z.enum(['owoce', 'warzywa', 'nabial', 'przetwory', 'spizarnia', 'bakalie', 'dodatki']),
+        z.int().min(0).max(35),
+      ]),
+    ]).optional(),
   }),
 });
 

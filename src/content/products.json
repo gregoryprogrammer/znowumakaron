@@ -142,5 +142,1823 @@
     "department": "bakery",
     "tile": 24,
     "unit": "g"
+  },
+  "alpineMarshmallows": {
+    "name": "Alpejskie Mleczko",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 22]
+  },
+  "watermelon": {
+    "name": "Arbuz",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 10]
+  },
+  "avocado": {
+    "name": "Awokado Hass",
+    "unit": "szt.",
+    "department": "fruit",
+    "tile": ["owoce", 17]
+  },
+  "baguette": {
+    "name": "Bagietka francuska",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 21]
+  },
+  "bananas": {
+    "name": "Banany",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 0]
+  },
+  "sweetPotatoes": {
+    "name": "Bataty",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 21]
+  },
+  "proteinBar": {
+    "name": "Baton proteinowy Go On",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 21]
+  },
+  "sixPackBars": {
+    "name": "Batony w sześciopaku",
+    "unit": "op.",
+    "department": "snacks",
+    "tile": ["bakalie", 21]
+  },
+  "driedBasil": {
+    "name": "Bazylia suszona",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 33]
+  },
+  "savoiardi": {
+    "name": "Biszkopty Savoiardi",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 27]
+  },
+  "blueDragonSauce": {
+    "name": "Blue Dragon Sos",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["spizarnia", 4]
+  },
+  "oysterMushrooms": {
+    "name": "Boczniaki",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["warzywa", 13]
+  },
+  "frozenBlueberries": {
+    "name": "Borówki mrożone",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 20]
+  },
+  "blueberries": {
+    "name": "Borówki świeże",
+    "unit": "g",
+    "department": "fruit",
+    "tile": ["owoce", 19]
+  },
+  "bresaola": {
+    "name": "Bresaola wołowa",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 7]
+  },
+  "broccoli": {
+    "name": "Brokuły",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["owoce", 24]
+  },
+  "brusselsSprouts": {
+    "name": "Brukselka",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 26]
+  },
+  "peaches": {
+    "name": "Brzoskwinie",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 12]
+  },
+  "pudding": {
+    "name": "Budyń",
+    "unit": "op.",
+    "department": "pantry",
+    "tile": ["spizarnia", 17]
+  },
+  "jarBroth": {
+    "name": "Bulion w słoiku",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 7]
+  },
+  "longFermentedRoll": {
+    "name": "Bułka długo fermentowana",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 18]
+  },
+  "fitnessRoll": {
+    "name": "Bułka fitness",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 19]
+  },
+  "mountainRoll": {
+    "name": "Bułka górska",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 18]
+  },
+  "milkRoll": {
+    "name": "Bułka mleczna",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 20]
+  },
+  "speltRoll": {
+    "name": "Bułka orkiszowa",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["dodatki", 14]
+  },
+  "parisianRoll": {
+    "name": "Bułka paryska",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["dodatki", 15]
+  },
+  "saltimboccaRoll": {
+    "name": "Bułka Saltimbocca",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["dodatki", 16]
+  },
+  "potatoRoll": {
+    "name": "Bułka ziemniaczana",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 18]
+  },
+  "beets": {
+    "name": "Buraki czerwone",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 23]
+  },
+  "cookedBeets": {
+    "name": "Buraki gotowane",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["dodatki", 2]
+  },
+  "plantBurger": {
+    "name": "Burger roślinny",
+    "unit": "szt.",
+    "department": "chilled",
+    "tile": ["przetwory", 12]
+  },
+  "burrata": {
+    "name": "Burrata",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 11]
+  },
+  "camembert": {
+    "name": "Camembert z ziołami lub pieprzem",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 20]
+  },
+  "peeledOnion": {
+    "name": "Cebula bez łuski",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["dodatki", 4]
+  },
+  "redOnion": {
+    "name": "Cebula czerwona",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 33]
+  },
+  "springOnion": {
+    "name": "Cebula dymka",
+    "unit": "pęcz.",
+    "department": "vegetables",
+    "tile": ["owoce", 35]
+  },
+  "yellowOnion": {
+    "name": "Cebula żółta",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": 10
+  },
+  "cheddar": {
+    "name": "Cheddar",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 12]
+  },
+  "coconutChips": {
+    "name": "Chipsy kokosowe",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 9]
+  },
+  "tortillaChips": {
+    "name": "Chipsy tortilla",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 32]
+  },
+  "lentilChips": {
+    "name": "Chipsy z soczewicy lub hummusu",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 32]
+  },
+  "lumberjackBread": {
+    "name": "Chleb drwala",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": 24
+  },
+  "speltBread": {
+    "name": "Chleb orkiszowy",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 23]
+  },
+  "twistedBread": {
+    "name": "Chleb ręcznie skręcany",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 22]
+  },
+  "lajkonikPuffs": {
+    "name": "Chrupki Lajkonik",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 34]
+  },
+  "bellCookies": {
+    "name": "Ciasteczka dzwoneczki",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 26]
+  },
+  "puffPastry": {
+    "name": "Ciasto francuskie",
+    "unit": "op.",
+    "department": "chilled",
+    "tile": ["warzywa", 29]
+  },
+  "chickpeas": {
+    "name": "Ciecierzyca",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 31]
+  },
+  "coke": {
+    "name": "Coca-Cola",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 35]
+  },
+  "zeroSoda": {
+    "name": "Cola, Fanta lub Sprite zero",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["dodatki", 11]
+  },
+  "butterCroissant": {
+    "name": "Croissant maślany",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 24]
+  },
+  "nutCroissant": {
+    "name": "Croissant orzechowy",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 25]
+  },
+  "pistachioCroissant": {
+    "name": "Croissant pistacjowy",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 26]
+  },
+  "casterSugar": {
+    "name": "Cukier drobny",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 24]
+  },
+  "icingSugar": {
+    "name": "Cukier puder",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 25]
+  },
+  "michaszki": {
+    "name": "Cukierki Michaszki",
+    "unit": "kg",
+    "department": "snacks",
+    "tile": ["bakalie", 17]
+  },
+  "zucchini": {
+    "name": "Cukinia",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 28]
+  },
+  "groundCinnamon": {
+    "name": "Cynamon mielony",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 21]
+  },
+  "lemons": {
+    "name": "Cytryny",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 6]
+  },
+  "dessertChocolate": {
+    "name": "Czekolada deserowa",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 12]
+  },
+  "darkChocolate74": {
+    "name": "Czekolada gorzka 74%",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 12]
+  },
+  "darkChocolate85": {
+    "name": "Czekolada gorzka 85%",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 12]
+  },
+  "milka": {
+    "name": "Czekolada Milka",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 14]
+  },
+  "milkChocolate": {
+    "name": "Czekolada mleczna",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 14]
+  },
+  "sunRice": {
+    "name": "Czekolada Sun Rice",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["dodatki", 28]
+  },
+  "fruitNutChocolate": {
+    "name": "Czekolada z bakaliami",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 15]
+  },
+  "hazelnutChocolate": {
+    "name": "Czekolada z orzechami",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 13]
+  },
+  "cherries": {
+    "name": "Czereśnie",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 16]
+  },
+  "softDates": {
+    "name": "Daktyle miękkie",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 6]
+  },
+  "flavoredDates": {
+    "name": "Daktyle smakowe",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 6]
+  },
+  "plantOnDessert": {
+    "name": "Deser proteinowy PlantOn",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["nabial", 29]
+  },
+  "instantYeast": {
+    "name": "Drożdże instant",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 26]
+  },
+  "fruitJam": {
+    "name": "Dżem 100% owoców",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 12]
+  },
+  "elitesseWafer": {
+    "name": "Elitesse Wafelek",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 18]
+  },
+  "cannellini": {
+    "name": "Fasola biała cannellini",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 32]
+  },
+  "bonduelleBeans": {
+    "name": "Fasola Bonduelle",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 32]
+  },
+  "waxBeans": {
+    "name": "Fasolka szparagowa żółta",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["warzywa", 10]
+  },
+  "feta": {
+    "name": "Feta",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 14]
+  },
+  "chickenFillet": {
+    "name": "Filet z kurczaka",
+    "unit": "kg",
+    "department": "meat",
+    "tile": ["przetwory", 0]
+  },
+  "mackerelFillets": {
+    "name": "Filety z makreli",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 11]
+  },
+  "fries": {
+    "name": "Frytki karbowane",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 14]
+  },
+  "jelly": {
+    "name": "Galaretka",
+    "unit": "op.",
+    "department": "pantry",
+    "tile": ["spizarnia", 16]
+  },
+  "gorgonzola": {
+    "name": "Gorgonzola",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 13]
+  },
+  "goudaSlices": {
+    "name": "Gouda w plastrach",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 18]
+  },
+  "granaPadano": {
+    "name": "Grana Padano",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 21]
+  },
+  "granola": {
+    "name": "Granola",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 32]
+  },
+  "grapefruits": {
+    "name": "Grejpfruty czerwone",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 8]
+  },
+  "pears": {
+    "name": "Gruszki",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 3]
+  },
+  "halloumi": {
+    "name": "Halloumi",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 15]
+  },
+  "gummyBears": {
+    "name": "Haribo Złote misie",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 29]
+  },
+  "dilmahTea": {
+    "name": "Herbata aromatyzowana Dilmah",
+    "unit": "op.",
+    "department": "drinks",
+    "tile": ["dodatki", 31]
+  },
+  "leibnizMini": {
+    "name": "Herbatniki Leibniz Mini",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 26]
+  },
+  "hummus": {
+    "name": "Hummus",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["przetwory", 34]
+  },
+  "inkaMuesli": {
+    "name": "Inka musli serdeczne",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 32]
+  },
+  "apples": {
+    "name": "Jabłka",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 1]
+  },
+  "organicEggs": {
+    "name": "Jaja ekologiczne",
+    "unit": "op.",
+    "department": "eggs",
+    "tile": ["dodatki", 6]
+  },
+  "greekYogurt": {
+    "name": "Jogurt grecki",
+    "unit": "g",
+    "department": "dairy",
+    "tile": ["nabial", 2]
+  },
+  "naturalYogurt": {
+    "name": "Jogurt naturalny",
+    "unit": "g",
+    "department": "dairy",
+    "tile": ["nabial", 3]
+  },
+  "kabanosy": {
+    "name": "Kabanosy",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 5]
+  },
+  "cocoa": {
+    "name": "Kakao",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 11]
+  },
+  "cauliflower": {
+    "name": "Kalafior",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["owoce", 25]
+  },
+  "kohlrabi": {
+    "name": "Kalarepa",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["owoce", 27]
+  },
+  "rozkosznySpices": {
+    "name": "Kamis Rozkoszny",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 23]
+  },
+  "cabbage": {
+    "name": "Kapusta BIO",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["warzywa", 11]
+  },
+  "groats": {
+    "name": "Kasza jaglana lub gryczana",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 30]
+  },
+  "lavazzaOro": {
+    "name": "Kawa Lavazza Oro",
+    "unit": "g",
+    "department": "drinks",
+    "tile": ["spizarnia", 34]
+  },
+  "groundCoffee": {
+    "name": "Kawa mielona",
+    "unit": "g",
+    "department": "drinks",
+    "tile": ["spizarnia", 34]
+  },
+  "ketchup": {
+    "name": "Ketchup",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 2]
+  },
+  "krakowska": {
+    "name": "Kiełbasa krakowska",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 4]
+  },
+  "zywiecka": {
+    "name": "Kiełbasa żywiecka",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 4]
+  },
+  "sprouts": {
+    "name": "Kiełki",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["warzywa", 14]
+  },
+  "kinderCrispy": {
+    "name": "Kinder Crispy",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 18]
+  },
+  "kiwi": {
+    "name": "Kiwi",
+    "unit": "szt.",
+    "department": "fruit",
+    "tile": ["owoce", 2]
+  },
+  "tomatoPaste": {
+    "name": "Koncentrat pomidorowy",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 29]
+  },
+  "katarzynki": {
+    "name": "Kopernik Katarzynki",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 24]
+  },
+  "gherkins": {
+    "name": "Korniszony",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 24]
+  },
+  "flavoredGherkins": {
+    "name": "Korniszony smakowe",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 24]
+  },
+  "crackers": {
+    "name": "Krakersy z solą",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 28]
+  },
+  "krakusCannedMeat": {
+    "name": "Krakus Konserwy",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 8]
+  },
+  "chanterelles": {
+    "name": "Kurki",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["warzywa", 12]
+  },
+  "citricAcid": {
+    "name": "Kwasek cytrynowy",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 27]
+  },
+  "lajkonikSnacks": {
+    "name": "Lajkonik Przekąski",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 35]
+  },
+  "limes": {
+    "name": "Limetki",
+    "unit": "szt.",
+    "department": "fruit",
+    "tile": ["owoce", 7]
+  },
+  "bayLeaves": {
+    "name": "Liście laurowe",
+    "unit": "szt.",
+    "department": "pantry",
+    "tile": ["spizarnia", 20]
+  },
+  "familyIceCream": {
+    "name": "Lody familijne",
+    "unit": "ml",
+    "department": "frozen",
+    "tile": ["przetwory", 17]
+  },
+  "grycanIceCream": {
+    "name": "Lody Grycan",
+    "unit": "ml",
+    "department": "frozen",
+    "tile": ["przetwory", 17]
+  },
+  "iceCreamSandwich": {
+    "name": "Lody Kostka Śnieżna",
+    "unit": "szt.",
+    "department": "frozen",
+    "tile": ["przetwory", 19]
+  },
+  "magnum": {
+    "name": "Lody Magnum na patyku",
+    "unit": "szt.",
+    "department": "frozen",
+    "tile": ["przetwory", 18]
+  },
+  "kamisHerbs": {
+    "name": "Lubczyk, natka lub cebula Kamis",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 22]
+  },
+  "marjoram": {
+    "name": "Majeranek suszony",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 32]
+  },
+  "mayo": {
+    "name": "Majonez",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 1]
+  },
+  "lightMayo": {
+    "name": "Majonez lekki",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 1]
+  },
+  "asianNoodles": {
+    "name": "Makaron azjatycki",
+    "unit": "g",
+    "department": "pasta",
+    "tile": ["dodatki", 17]
+  },
+  "eggNoodles": {
+    "name": "Makaron jajeczny",
+    "unit": "g",
+    "department": "pasta",
+    "tile": ["warzywa", 34]
+  },
+  "orzo": {
+    "name": "Makaron Orzo",
+    "unit": "g",
+    "department": "pasta",
+    "tile": ["dodatki", 13]
+  },
+  "ramen": {
+    "name": "Makaron Ramen",
+    "unit": "g",
+    "department": "pasta",
+    "tile": ["warzywa", 33]
+  },
+  "udon": {
+    "name": "Makaron Udon",
+    "unit": "g",
+    "department": "pasta",
+    "tile": ["warzywa", 32]
+  },
+  "smokedMackerel": {
+    "name": "Makrela wędzona",
+    "unit": "kg",
+    "department": "meat",
+    "tile": ["przetwory", 9]
+  },
+  "chocolateRaspberries": {
+    "name": "Maliny liofilizowane w czekoladzie",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 16]
+  },
+  "frozenRaspberries": {
+    "name": "Maliny mrożone",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 21]
+  },
+  "raspberries": {
+    "name": "Maliny świeże",
+    "unit": "g",
+    "department": "fruit",
+    "tile": ["owoce", 18]
+  },
+  "mandarins": {
+    "name": "Mandarynki",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 5]
+  },
+  "driedMango": {
+    "name": "Mango suszone",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 24]
+  },
+  "carrots": {
+    "name": "Marchew",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 22]
+  },
+  "babyCarrotsOrPeas": {
+    "name": "Marchew mini lub groszek",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 15]
+  },
+  "mascarpone": {
+    "name": "Mascarpone",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 17]
+  },
+  "mascarponeGorgonzola": {
+    "name": "Mascarpone z gorgonzolą",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["dodatki", 19]
+  },
+  "peanutButter": {
+    "name": "Masło orzechowe",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 11]
+  },
+  "maasdamerSlices": {
+    "name": "Mazdamer w plastrach",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 19]
+  },
+  "flour550": {
+    "name": "Mąka luksusowa 550",
+    "unit": "g",
+    "department": "pantry",
+    "tile": 1
+  },
+  "speltFlour": {
+    "name": "Mąka orkiszowa",
+    "unit": "g",
+    "department": "pantry",
+    "tile": 1
+  },
+  "szymanowskaFlour": {
+    "name": "Mąka szymanowska",
+    "unit": "g",
+    "department": "pantry",
+    "tile": 1
+  },
+  "cakeFlour450": {
+    "name": "Mąka tortowa typ 450",
+    "unit": "g",
+    "department": "pantry",
+    "tile": 1
+  },
+  "melons": {
+    "name": "Melony",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 11]
+  },
+  "mincedMeat": {
+    "name": "Mięso mielone",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 1]
+  },
+  "mint": {
+    "name": "Mięta w doniczce",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["warzywa", 15]
+  },
+  "almonds": {
+    "name": "Migdały solone lub w miodzie",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 3]
+  },
+  "cashewBars": {
+    "name": "Mini batoniki z nerkowcami",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 20]
+  },
+  "miniPeppers": {
+    "name": "Mini papryczki",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["dodatki", 1]
+  },
+  "honey": {
+    "name": "Miód",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 10]
+  },
+  "mixedSalad": {
+    "name": "Mix sałat klasyczny",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["warzywa", 4]
+  },
+  "arugulaMix": {
+    "name": "Mix sałat z rukolą",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["dodatki", 5]
+  },
+  "coconutMilk": {
+    "name": "Mleczko kokosowe",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["nabial", 27]
+  },
+  "farmMilk": {
+    "name": "Mleko od rolnika",
+    "unit": "ml",
+    "department": "dairy",
+    "tile": ["dodatki", 7]
+  },
+  "apricots": {
+    "name": "Morele",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 14]
+  },
+  "mozzarella": {
+    "name": "Mozzarella",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 10]
+  },
+  "lightMozzarella": {
+    "name": "Mozzarella light",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["dodatki", 18]
+  },
+  "fruitPuree": {
+    "name": "Mus owocowy",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 14]
+  },
+  "crunchyMuesli": {
+    "name": "Musli chrupiące",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 32]
+  },
+  "mustard": {
+    "name": "Musztarda",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 0]
+  },
+  "almondDrink": {
+    "name": "Napój migdałowy",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 25]
+  },
+  "oatDrink": {
+    "name": "Napój owsiany",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 26]
+  },
+  "soyDrink": {
+    "name": "Napój sojowy",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 24]
+  },
+  "nectarines": {
+    "name": "Nektarynki",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 13]
+  },
+  "vinegar": {
+    "name": "Ocet spirytusowy 10%",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["spizarnia", 9]
+  },
+  "fieldCucumbers": {
+    "name": "Ogórki gruntowe",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 30]
+  },
+  "fermentedCucumbers": {
+    "name": "Ogórki kiszone",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["przetwory", 24]
+  },
+  "pickledCucumbers": {
+    "name": "Ogórki konserwowe",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 24]
+  },
+  "cucumbers": {
+    "name": "Ogórki zielone",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["owoce", 31]
+  },
+  "kujawskiOil": {
+    "name": "Olej Kujawski",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["spizarnia", 8]
+  },
+  "stuffedOlives": {
+    "name": "Oliwki z dodatkami",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 26]
+  },
+  "greenOlives": {
+    "name": "Oliwki zielone",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 25]
+  },
+  "chiliOlives": {
+    "name": "Oliwki zielone z chili",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 26]
+  },
+  "caramelNuts": {
+    "name": "Orzechy karmelizowane",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 10]
+  },
+  "roastedHazelnuts": {
+    "name": "Orzechy laskowe prażone",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 0]
+  },
+  "cashews": {
+    "name": "Orzechy nerkowca",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 1]
+  },
+  "chiliCashews": {
+    "name": "Orzechy nerkowca z chili",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 26]
+  },
+  "pecans": {
+    "name": "Orzechy pekan",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 2]
+  },
+  "honeyNuts": {
+    "name": "Orzechy w miodzie",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 10]
+  },
+  "driedFruit": {
+    "name": "Owoce suszone",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 7]
+  },
+  "chocolateFruit": {
+    "name": "Owoce w czekoladzie",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 16]
+  },
+  "pakChoi": {
+    "name": "Pak choi",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["warzywa", 5]
+  },
+  "breadsticks": {
+    "name": "Paluszki z solą",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 33]
+  },
+  "panko": {
+    "name": "Panierka panko",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 28]
+  },
+  "peppers": {
+    "name": "Papryka",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 29]
+  },
+  "passata": {
+    "name": "Passata pomidorowa",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["przetwory", 28]
+  },
+  "asianPaste": {
+    "name": "Pasta azjatycka Winiary",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 5]
+  },
+  "curryPaste": {
+    "name": "Pasta curry",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 5]
+  },
+  "vegetableSpread": {
+    "name": "Pasta warzywna Wawrzyniec",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 6]
+  },
+  "pistachioDoughnut": {
+    "name": "Pączek pistacjowy",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 27]
+  },
+  "pecorino": {
+    "name": "Pecorino Romano",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 21]
+  },
+  "pumpkinSeeds": {
+    "name": "Pestki dyni",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 4]
+  },
+  "pesto": {
+    "name": "Pesto",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 35]
+  },
+  "blackPepper": {
+    "name": "Pieprz czarny",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 34]
+  },
+  "chocolateGingerbread": {
+    "name": "Pierniki w czekoladzie",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 24]
+  },
+  "filledGingerbread": {
+    "name": "Pierniki z nadzieniem",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 24]
+  },
+  "gyoza": {
+    "name": "Pierożki Gyoza",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 13]
+  },
+  "parsleyRoot": {
+    "name": "Pietruszka korzeniowa",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["warzywa", 8]
+  },
+  "pinsa": {
+    "name": "Pinsa",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 31]
+  },
+  "kozelZero": {
+    "name": "Piwo Kozel 0%",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 32]
+  },
+  "zateckyZero": {
+    "name": "Piwo Żatecký 0%",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 32]
+  },
+  "rolledOats": {
+    "name": "Płatki owsiane górskie",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 31]
+  },
+  "turkeyGiblets": {
+    "name": "Podroby z indyka",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 2]
+  },
+  "oranges": {
+    "name": "Pomarańcze",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 4]
+  },
+  "semiDriedTomatoes": {
+    "name": "Pomidorki półsuszone",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 30]
+  },
+  "cannedTomatoes": {
+    "name": "Pomidory w puszce",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 27]
+  },
+  "leek": {
+    "name": "Por",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["warzywa", 6]
+  },
+  "rozkosznyTopping": {
+    "name": "Posypka Rozkoszny",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 23]
+  },
+  "plumJam": {
+    "name": "Powidła śliwkowe",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 30]
+  },
+  "merci": {
+    "name": "Praliny Merci",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 17]
+  },
+  "pretzel": {
+    "name": "Precel z solą",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 28]
+  },
+  "princePolo": {
+    "name": "Prince Polo wafelek",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 18]
+  },
+  "mangoPuree": {
+    "name": "Przecier z mango",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 15]
+  },
+  "rhubarb": {
+    "name": "Rabarbar",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["warzywa", 17]
+  },
+  "raffaello": {
+    "name": "Raffaello Praliny",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 23]
+  },
+  "ricotta": {
+    "name": "Ricotta",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 16]
+  },
+  "chocolateRaisinsOrNuts": {
+    "name": "Rodzynki lub orzechy w czekoladzie",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["dodatki", 27]
+  },
+  "rice": {
+    "name": "Ryż biały",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 29]
+  },
+  "radishes": {
+    "name": "Rzodkiewki",
+    "unit": "pęcz.",
+    "department": "vegetables",
+    "tile": ["owoce", 32]
+  },
+  "salami": {
+    "name": "Salami Ventricina",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 6]
+  },
+  "crispLettuce": {
+    "name": "Sałata chrupka",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["warzywa", 1]
+  },
+  "romaine": {
+    "name": "Sałata rzymska",
+    "unit": "szt.",
+    "department": "vegetables",
+    "tile": ["warzywa", 0]
+  },
+  "sasanki": {
+    "name": "Sasanki ciastka",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 25]
+  },
+  "celeriac": {
+    "name": "Seler korzeniowy",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["warzywa", 9]
+  },
+  "cambozola": {
+    "name": "Ser Cambozola",
+    "unit": "kg",
+    "department": "cheeses",
+    "tile": ["nabial", 13]
+  },
+  "gruyere": {
+    "name": "Ser Gruyere",
+    "unit": "kg",
+    "department": "cheeses",
+    "tile": ["nabial", 19]
+  },
+  "saladCheese": {
+    "name": "Ser sałatkowy",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 14]
+  },
+  "smokedCheese": {
+    "name": "Ser wędzony Italiamo",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 22]
+  },
+  "nutCheese": {
+    "name": "Ser z orzechami",
+    "unit": "kg",
+    "department": "cheeses",
+    "tile": ["nabial", 23]
+  },
+  "pureSpread": {
+    "name": "Serek do smarowania Pure",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["dodatki", 22]
+  },
+  "almette": {
+    "name": "Serek puszysty Almette",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["dodatki", 22]
+  },
+  "creamCheese": {
+    "name": "Serek śmietankowy",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 5]
+  },
+  "italianCreamCheese": {
+    "name": "Serek w stylu włoskim",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 16]
+  },
+  "lightCottageCheese": {
+    "name": "Serek wiejski lekki",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 9]
+  },
+  "radamer": {
+    "name": "Serenada Ser Radamer",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 19]
+  },
+  "plainSkyr": {
+    "name": "Skyr naturalny",
+    "unit": "g",
+    "department": "dairy",
+    "tile": ["nabial", 1]
+  },
+  "vanillaSkyr": {
+    "name": "Skyr waniliowy",
+    "unit": "g",
+    "department": "dairy",
+    "tile": ["nabial", 0]
+  },
+  "sunflowerSeeds": {
+    "name": "Słonecznik łuskany",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["bakalie", 5]
+  },
+  "smoothie": {
+    "name": "Smoothie owocowe",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 34]
+  },
+  "bakingSoda": {
+    "name": "Soda oczyszczona",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 12]
+  },
+  "orangeJuice": {
+    "name": "Sok pomarańczowy",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 33]
+  },
+  "pressedJuice": {
+    "name": "Sok tłoczony",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["dodatki", 9]
+  },
+  "clementineJuice": {
+    "name": "Sok z klementynek",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 33]
+  },
+  "sauceOrPaste": {
+    "name": "Sos lub pasta",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 5]
+  },
+  "sriracha": {
+    "name": "Sos sriracha",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["spizarnia", 3]
+  },
+  "salt": {
+    "name": "Sól warzona jodowana",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 18]
+  },
+  "stracciatella": {
+    "name": "Stracciatella",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["dodatki", 20]
+  },
+  "driedPapaya": {
+    "name": "Suszona papaja",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["dodatki", 25]
+  },
+  "shallots": {
+    "name": "Szalotka",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 34]
+  },
+  "chives": {
+    "name": "Szczypiorek",
+    "unit": "pęcz.",
+    "department": "vegetables",
+    "tile": ["warzywa", 3]
+  },
+  "asparagus": {
+    "name": "Szparagi zielone",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["warzywa", 7]
+  },
+  "babySpinach": {
+    "name": "Szpinak baby",
+    "unit": "g",
+    "department": "vegetables",
+    "tile": ["warzywa", 2]
+  },
+  "bakedHam": {
+    "name": "Szynka pieczona",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 3]
+  },
+  "plums": {
+    "name": "Śliwki",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 15]
+  },
+  "sourCream12": {
+    "name": "Śmietana 12%",
+    "unit": "g",
+    "department": "dairy",
+    "tile": ["nabial", 4]
+  },
+  "sourCream18": {
+    "name": "Śmietana 18%",
+    "unit": "g",
+    "department": "dairy",
+    "tile": ["nabial", 4]
+  },
+  "cream30": {
+    "name": "Śmietanka 30%",
+    "unit": "ml",
+    "department": "dairy",
+    "tile": 17
+  },
+  "pretzelMix": {
+    "name": "Talarki, safari lub precle",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 35]
+  },
+  "teekanne": {
+    "name": "Teekanne Herbatka",
+    "unit": "op.",
+    "department": "drinks",
+    "tile": ["spizarnia", 35]
+  },
+  "tofu": {
+    "name": "Tofu",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["nabial", 6]
+  },
+  "naturalTofu": {
+    "name": "Tofu naturalne",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["nabial", 6]
+  },
+  "smokedTofu": {
+    "name": "Tofu wędzone",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["dodatki", 0]
+  },
+  "tortelloni": {
+    "name": "Tortelloni",
+    "unit": "g",
+    "department": "pasta",
+    "tile": ["warzywa", 35]
+  },
+  "wholegrainTortillas": {
+    "name": "Tortilla pełnoziarnista",
+    "unit": "szt.",
+    "department": "bakery",
+    "tile": ["warzywa", 30]
+  },
+  "frozenStrawberries": {
+    "name": "Truskawki mrożone",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 23]
+  },
+  "tuna": {
+    "name": "Tuńczyk",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["przetwory", 10]
+  },
+  "leanCurd": {
+    "name": "Twaróg chudy",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 8]
+  },
+  "cheesecakeCurd": {
+    "name": "Twaróg sernikowy",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["dodatki", 21]
+  },
+  "smokedCurd": {
+    "name": "Twaróg wędzony",
+    "unit": "g",
+    "department": "cheeses",
+    "tile": ["nabial", 7]
+  },
+  "twix": {
+    "name": "Twix baton",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 19]
+  },
+  "plainVegangurt": {
+    "name": "Vegangurt naturalny",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["dodatki", 23]
+  },
+  "fruitVegangurt": {
+    "name": "Vegangurt owocowy",
+    "unit": "g",
+    "department": "chilled",
+    "tile": ["nabial", 28]
+  },
+  "kombucha": {
+    "name": "Vigo Kombucha",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["dodatki", 8]
+  },
+  "rogerWafer": {
+    "name": "Wafelek Roger orzechowy",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 18]
+  },
+  "grainWafers": {
+    "name": "Wafelki zbożowe lub kukurydziane",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 30]
+  },
+  "riceCakes": {
+    "name": "Wafle ryżowe",
+    "unit": "szt.",
+    "department": "snacks",
+    "tile": ["bakalie", 30]
+  },
+  "chocolateRiceCakes": {
+    "name": "Wafle ryżowe w czekoladzie",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["dodatki", 29]
+  },
+  "cannedVegetables": {
+    "name": "Warzywa Bonduelle",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["przetwory", 33]
+  },
+  "smokedSnacks": {
+    "name": "Wędzone przysmaki",
+    "unit": "g",
+    "department": "meat",
+    "tile": ["dodatki", 35]
+  },
+  "grapes": {
+    "name": "Winogrona jasne",
+    "unit": "kg",
+    "department": "fruit",
+    "tile": ["owoce", 9]
+  },
+  "frozenCherries": {
+    "name": "Wiśnie mrożone",
+    "unit": "g",
+    "department": "frozen",
+    "tile": ["przetwory", 22]
+  },
+  "soupVegetables": {
+    "name": "Włoszczyzna",
+    "unit": "pęcz.",
+    "department": "vegetables",
+    "tile": ["warzywa", 16]
+  },
+  "sparklingWater": {
+    "name": "Woda mocno gazowana",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 31]
+  },
+  "muszynia": {
+    "name": "Woda Muszynia",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["dodatki", 10]
+  },
+  "naleczowianka": {
+    "name": "Woda Nałęczowianka",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["dodatki", 10]
+  },
+  "stillWater": {
+    "name": "Woda niegazowana ŻZ",
+    "unit": "ml",
+    "department": "drinks",
+    "tile": ["nabial", 30]
+  },
+  "picklingSet": {
+    "name": "Zestaw do kiszenia",
+    "unit": "op.",
+    "department": "vegetables",
+    "tile": ["dodatki", 3]
+  },
+  "puffedGrains": {
+    "name": "Ziarna ekspandowane",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 33]
+  },
+  "mixedHerbs": {
+    "name": "Zielenina mieszana",
+    "unit": "pęcz.",
+    "department": "vegetables",
+    "tile": ["warzywa", 16]
+  },
+  "potatoes": {
+    "name": "Ziemniaki",
+    "unit": "kg",
+    "department": "vegetables",
+    "tile": ["owoce", 20]
+  },
+  "provencalHerbs": {
+    "name": "Zioła prowansalskie",
+    "unit": "g",
+    "department": "pantry",
+    "tile": ["spizarnia", 22]
+  },
+  "tomatoSoup": {
+    "name": "Zupa krem z pomidorów",
+    "unit": "ml",
+    "department": "pantry",
+    "tile": ["przetwory", 16]
+  },
+  "cornPuffs": {
+    "name": "Żyrafki kukurydziane",
+    "unit": "g",
+    "department": "snacks",
+    "tile": ["bakalie", 34]
   }
 }

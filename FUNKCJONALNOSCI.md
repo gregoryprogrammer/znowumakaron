@@ -10,7 +10,7 @@ W [katalogu Astro](src/pages/przepisy/index.astro) są dwa wspólne przepisy na 
 
 [Lista zakupów](src/pages/zakupy.astro) grupuje produkty według działów, pokazuje ilustracje, postęp i wybrane przepisy. Ręczne wpisy pozostają osobne, również gdy mają tę samą nazwę co składnik przepisu. Można je usunąć niezależnie od dań. Zmiana ilości składnika w przepisie nie wpływa na odhaczenie ręcznego wpisu.
 
-[Lidl - Braniborska](src/data/stores/lidl-braniborska.json) to pierwsza trasa w repozytorium. Działy w kolejności przejścia to pieczywo, owoce, warzywa, sery, nabiał, mrożonki, makarony i jajka. Kolejność produktów w każdym dziale określamy osobno. Spiżarnia i pozostałe działy spoza trasy pojawiają się w razie potrzeby na końcu. Rozbudowane filtry i synchronizacja należą do kolejnych etapów. Przepisy i produkty zapisujemy w [plikach JSON](README.md#jak-dodać-lub-zmienić-przepis).
+[Lidl - Braniborska](src/data/stores/lidl-braniborska.json) to pierwsza trasa w repozytorium. Zaczynamy od pieczywa, owoców i warzyw. Po serach i nabiale mijamy produkty chłodzone, mięso i ryby, następnie mrożonki, makarony i jajka. Dalej są spiżarnia, produkty do pieczenia, bakalie i nasiona, przyprawy i buliony, przetwory i konserwy, oleje i sosy, kawa i herbata, słodycze, słone przekąski i wafle oraz napoje. Kolejność produktów w każdym dziale określamy osobno. Działy spoza trasy pojawiają się w razie potrzeby na końcu. Rozbudowane filtry i synchronizacja należą do kolejnych etapów. Przepisy i produkty zapisujemy w [plikach JSON](README.md#jak-dodać-lub-zmienić-przepis).
 
 ## Ustalenia
 
